@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 106 Tech Talk: 1991 SNES Hardware Lab</title>
+    <style>
+        :root {
+            --snes-body-light: #d6d5dd;
+            --snes-body-mid: #b8b7c4;
+            --snes-body-dark: #7a7987;
+            --snes-bezel: #36353e;
+            --snes-purple: #543884;
+            --snes-purple-shadow: #311f52;
+            --snes-lavender: #9c92c9;
+            --snes-lavender-shadow: #675e94;
+            --snes-led: #ff1e27;
+            --snes-text: #222129;
+        }
+
+        body {
+            background-color: #24232c;
+            background-image: radial-gradient(#343240 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--snes-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Console Top Deck Shell */
+        .console-shell {
+            background: linear-gradient(180deg, #e2e1e8 0%, var(--snes-body-light) 100%);
+            border: 3px solid var(--snes-body-dark);
+            border-radius: 14px;
+            padding: 24px 28px 28px 28px;
+            max-width: 1080px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow:
+                inset 0 3px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -4px 0 rgba(0, 0, 0, 0.15),
+                0 14px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Console Header Bar */
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--snes-body-mid);
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .power-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--snes-led);
+            box-shadow: 0 0 8px var(--snes-led), inset 0 0 3px #fff;
+            border: 1px solid #8a0005;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: 1px;
+            color: var(--snes-bezel);
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            color: var(--snes-purple);
+        }
+
+        .brand-sub {
+            margin: 2px 0 0 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5a5869;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Decorative Power / Reset Switches */
+        .console-switches {
+            display: flex;
+            gap: 12px;
+        }
+
+        .switch-pill {
+            background-color: var(--snes-purple);
+            color: #f3f2f7;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            box-shadow: inset 0 -3px 0 var(--snes-purple-shadow), 0 2px 4px rgba(0, 0, 0, 0.25);
+            user-select: none;
+        }
+
+        .switch-pill.eject {
+            background-color: var(--snes-body-mid);
+            color: var(--snes-bezel);
+            box-shadow: inset 0 -3px 0 var(--snes-body-dark), 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Two-Column Lab Layout */
+        .lab-container {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* Left Panel: Controller-Styled Cheat Sheet */
+        .controls-panel {
+            background-color: #c5c4d0;
+            border: 2px solid var(--snes-body-dark);
+            border-radius: 12px;
+            padding: 18px;
+            width: 310px;
+            box-sizing: border-box;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .controls-panel h2 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--snes-bezel);
+            border-bottom: 2px solid var(--snes-body-dark);
+            padding-bottom: 6px;
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c2b35;
+        }
+
+        /* SNES Color-Coded Button Badges */
+        .key {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 12px;
+            color: #fff;
+            background-color: var(--snes-bezel);
+            box-shadow: 0 3px 0 #1c1b22;
+        }
+
+        .key-purple {
+            background-color: var(--snes-purple);
+            box-shadow: 0 3px 0 var(--snes-purple-shadow);
+        }
+
+        .key-lavender {
+            background-color: var(--snes-lavender);
+            color: #1f1b33;
+            box-shadow: 0 3px 0 var(--snes-lavender-shadow);
+        }
+
+        .key-shoulder {
+            background-color: #e6e5ed;
+            color: var(--snes-bezel);
+            border: 1px solid var(--snes-body-dark);
+            border-radius: 6px;
+            box-shadow: 0 3px 0 var(--snes-body-dark);
+        }
+
+        .key-system {
+            background-color: #5b5968;
+            border-radius: 4px;
+            box-shadow: 0 3px 0 #36353e;
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: #36353e;
+            background-color: #dedde6;
+            border-left: 4px solid var(--snes-purple);
+            padding: 10px;
+            border-radius: 4px;
+            line-height: 1.45;
+        }
+
+        /* Right Panel: Cartridge Slot + CRT Bezel */
+        .emulator-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 640px;
+        }
+
+        .cartridge-slot {
+            width: 648px;
+            background-color: var(--snes-bezel);
+            padding: 10px 12px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .slot-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--snes-lavender);
+            margin-bottom: 6px;
+        }
+
+        .game-selector {
+            padding: 9px 10px;
+            font-size: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 700;
+            background-color: #e8e7ef;
+            color: var(--snes-text);
+            border: 2px solid var(--snes-purple);
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .game-selector:focus {
+            outline: none;
+            border-color: var(--snes-lavender);
+        }
+
+        .iframe-wrapper {
+            border: 6px solid var(--snes-bezel);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="console-shell">
+        
+        <!-- Console Header -->
+        <div class="console-header">
+            <div class="brand-block">
+                <div class="power-led" title="System Power On"></div>
+                <div>
+                    <h1 class="brand-title">SUPER <span>NINTENDO</span> LAB</h1>
+                    <p class="brand-sub">16-Bit Architecture • Mode 7 • Super FX Coprocessors</p>
+                </div>
+            </div>
+            <div class="console-switches">
+                <span class="switch-pill">POWER</span>
+                <span class="switch-pill eject">EJECT</span>
+                <span class="switch-pill">RESET</span>
+            </div>
+        </div>
+
+        <div class="lab-container">
+            
+            <!-- Left Side: SNES Controller Cheat Sheet -->
+            <div class="controls-panel">
+                <h2>SNES Controller</h2>
+                <div class="key-row"><span>D-Pad (Move)</span> <span class="key">Arrows</span></div>
+                <div class="key-row"><span>A Button</span> <span class="key key-purple">X / L-Alt</span></div>
+                <div class="key-row"><span>B Button</span> <span class="key key-purple">Z / L-Ctrl</span></div>
+                <div class="key-row"><span>X Button</span> <span class="key key-lavender">S / L-Shift</span></div>
+                <div class="key-row"><span>Y Button</span> <span class="key key-lavender">A / Space</span></div>
+                <div class="key-row"><span>L / R Triggers</span> <span class="key key-shoulder">Q / W</span></div>
+                <div class="key-row"><span>Start</span> <span class="key key-system">Enter / 1</span></div>
+                <div class="key-row"><span>Select</span> <span class="key key-system">R-Shift / 5</span></div>
+
+                <h2 style="margin-top: 20px;">System Controls</h2>
+                <div class="key-row"><span>Pause / Unfreeze</span> <span class="key key-system">P</span></div>
+                <div class="key-row"><span>Reset Console</span> <span class="key key-system">F3</span></div>
+                <div class="key-row"><span>Remap (MAME)</span> <span class="key key-system">TAB</span></div>
+
+                <div class="note">
+                    <strong>Stuck?</strong> Click directly inside the game screen first so your keyboard connects. If <strong>TAB</strong> doesn't open a menu, click the <strong>Gamepad Icon</strong> at the bottom of the screen to view or remap your 6 buttons.
+                </div>
+            </div>
+
+            <!-- Right Side: Cartridge Selector & Embed -->
+            <div class="emulator-container">
+                <div class="cartridge-slot">
+                    <label for="gameDropdown" class="slot-label">Insert Game Pak</label>
+                    <select id="gameDropdown" class="game-selector" onchange="changeGame()">
+                        <option value="https://archive.org/embed/super-mario-kart-usa_202302">Super Mario Kart (1992) — Mode 7 Scaling</option>
+                        <option value="https://archive.org/embed/super-mario-world-usa_202406">Super Mario World (1991) — Launch Title</option>
+                        <option value="https://archive.org/embed/super-mario-all-stars-usa_202501">Super Mario All-Stars (1993) — 8-Bit to 16-Bit Remaster</option>
+                        <option value="https://archive.org/embed/dkc_snes_2">Donkey Kong Country (1994) — Pre-Rendered 3D Sprites</option>
+                        <option value="https://archive.org/embed/legend-of-zelda-the-a-link-to-the-past-usa_202501">The Legend of Zelda: A Link to the Past (1992)</option>
+                        <option value="https://archive.org/embed/super-street-fighter-ii-usa_202301">Super Street Fighter II (1994) — 6-Button Fighting</option>
+                        <option value="https://archive.org/embed/Chrono_Trigger_USA_SNES">Chrono Trigger (1995) — 32-Megabit RPG</option>
+                        <option value="https://archive.org/embed/star-fox-2_202502">Star Fox 2 (1995/2017) — Super FX 2 3D Chip</option>
+                    </select>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <iframe 
+                        id="emulatorFrame"
+                        src="https://archive.org/embed/super-mario-kart-usa_202302" 
+                        width="640" 
+                        height="480" 
+                        frameborder="0" 
+                        webkitallowfullscreen="true" 
+                        mozallowfullscreen="true" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function changeGame() {
+            var dropdown = document.getElementById("gameDropdown");
+            var iframe = document.getElementById("emulatorFrame");
+            
+            // Blur the dropdown so arrow keys immediately control the game
+            dropdown.blur(); 
+            
+            // Swap the Archive embed URL
+            iframe.src = dropdown.value;
+        }
+    </script>
+
+</body>
+</html>
