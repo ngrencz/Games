@@ -15,7 +15,6 @@
             /* Dynamic Handheld Theme Accents (updated per system) */
             --sys-accent: #8bac0f;
             --sys-shadow: #306230;
-            --sys-secondary: #38bdf8;
         }
 
         * {
@@ -39,7 +38,7 @@
             width: 100%;
             background-color: #0d0f17;
             border-bottom: 3px solid var(--panel-border);
-            padding: 14px 24px;
+            padding: 12px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -92,8 +91,8 @@
         /* ================= MAIN WORKSPACE ================= */
         .workspace {
             width: 100%;
-            max-width: 1120px;
-            padding: 24px 20px 40px 20px;
+            max-width: 1320px;
+            padding: 20px 20px 40px 20px;
         }
 
         .lab-grid {
@@ -101,26 +100,30 @@
             gap: 24px;
             align-items: flex-start;
             justify-content: center;
-            flex-wrap: wrap;
         }
 
         .sidebar {
-            width: 360px;
+            width: 340px;
+            flex-shrink: 0;
             display: flex;
             flex-direction: column;
             gap: 16px;
+        }
+
+        .lab-grid.theater-mode .sidebar {
+            display: none;
         }
 
         .card {
             background-color: var(--panel-bg);
             border: 2px solid var(--panel-border);
             border-radius: 10px;
-            padding: 16px 18px;
+            padding: 15px 17px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         .card h2 {
-            margin: 0 0 12px 0;
+            margin: 0 0 11px 0;
             font-size: 14px;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -133,7 +136,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
             font-size: 13.5px;
             gap: 10px;
         }
@@ -198,11 +201,17 @@
 
         /* ================= RIGHT STAGE ================= */
         .stage-column {
+            flex: 1;
+            min-width: 560px;
+            max-width: 860px;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 14px;
-            width: 648px;
+        }
+
+        .lab-grid.theater-mode .stage-column {
+            max-width: 1040px;
         }
 
         .picker-bar {
@@ -228,7 +237,7 @@
             border-color: #ffffff;
         }
 
-        .reload-btn {
+        .action-btn {
             background-color: var(--panel-bg);
             color: var(--text-main);
             border: 2px solid var(--panel-border);
@@ -240,19 +249,32 @@
             white-space: nowrap;
         }
 
-        .reload-btn:hover {
+        .action-btn:hover {
             border-color: var(--sys-accent);
             color: var(--sys-accent);
         }
 
+        .action-btn.active {
+            border-color: var(--sys-accent);
+            background-color: #111827;
+            color: var(--sys-accent);
+        }
+
         .screen-frame {
-            width: 648px;
-            height: 488px;
+            width: 100%;
+            aspect-ratio: 4 / 3;
             border: 4px solid var(--sys-accent);
             border-radius: 10px;
             overflow: hidden;
             background-color: #000000;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+        }
+
+        .screen-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
         }
 
         .history-banner {
@@ -268,6 +290,21 @@
 
         .history-banner strong {
             color: var(--sys-accent);
+        }
+
+        @media (max-width: 980px) {
+            .lab-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stage-column {
+                order: -1;
+                min-width: 100%;
+                width: 100%;
+            }
+            .sidebar {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -287,7 +324,7 @@
 
     <!-- ================= MAIN WORKSPACE ================= -->
     <main class="workspace">
-        <div class="lab-grid">
+        <div id="labGrid" class="lab-grid">
 
             <!-- Left Sidebar: Controls, Hardware Specs, and Game Guide -->
             <aside class="sidebar">
@@ -307,20 +344,18 @@
                 </div>
             </aside>
 
-            <!-- Right Stage: Game Selector + Screen + Historical Context -->
+            <!-- Right Stage: Game Selector + Expanded Screen + Historical Context -->
             <section class="stage-column">
                 <div class="picker-bar">
                     <select id="gameSelect" class="game-select" onchange="loadGame()"></select>
-                    <button class="reload-btn" onclick="reloadGame()" title="Restart emulator if screen freezes">&#8635; Reload</button>
+                    <button id="theaterBtn" class="action-btn" onclick="toggleTheater()" title="Hide sidebar to enlarge the screen">&#x2922; Large Screen</button>
+                    <button class="action-btn" onclick="reloadGame()" title="Restart emulator if screen freezes">&#8635; Reload</button>
                 </div>
 
                 <div class="screen-frame">
                     <iframe
                         id="handheldFrame"
                         src=""
-                        width="640"
-                        height="480"
-                        frameborder="0"
                         webkitallowfullscreen="true"
                         mozallowfullscreen="true"
                         allowfullscreen>
@@ -363,20 +398,8 @@
                         howTo: "<strong>Why It Worked on LCD:</strong> Created by Alexey Pajitnov and licensed by Henk Rogers in Feb 1989. High-contrast geometric blocks stayed sharp on an unlit screen with slow pixel refresh. Press <strong>1</strong> to pick 1-Player, Music Type, and Level."
                     },
                     {
-                        title: "Super Mario Land (1989 — Launch Platformer)",
-                        url: "https://archive.org/embed/super-mario-land-gb_202407",
-                        controls: [
-                            { action: "Move / Duck", key: "Arrow Keys" },
-                            { action: "Jump (A)", key: "L-Alt" },
-                            { action: "Run / Superball (B)", key: "L-Ctrl" },
-                            { action: "Start / Pause", key: "1" },
-                            { action: "Select", key: "5" }
-                        ],
-                        howTo: "<strong>Launch Day Flagship:</strong> Designed by Gunpei Yokoi's R&amp;D1 team rather than Shigeru Miyamoto, trading the Mushroom Kingdom for Sarasaland, Sphinx bosses, and submarine/airplane shooter levels. Press <strong>1</strong> to start."
-                    },
-                    {
-                        title: "Kirby's Dream Land (1992 — Built for Handheld Screens)",
-                        url: "https://archive.org/embed/kirby_gb_2a",
+                        title: "Kirby's Dream Land (1992 — Original Monochrome Release)",
+                        url: "https://archive.org/embed/kirbys-dream-land-usa-europe",
                         controls: [
                             { action: "Move / Float Up", key: "Arrow Keys" },
                             { action: "Jump / Exhale Star (A)", key: "L-Alt" },
@@ -384,7 +407,43 @@
                             { action: "Start / Pause", key: "1" },
                             { action: "Select", key: "5" }
                         ],
-                        howTo: "<strong>Masahiro Sakurai's Debut:</strong> Created when Sakurai was just 19 years old. Kirby was drawn as a large, round, bright-white sprite specifically so players wouldn't lose track of him on the Game Boy's blurry LCD screen."
+                        howTo: "<strong>Designed Specifically for the 1989 Screen:</strong> Created by 19-year-old Masahiro Sakurai. Kirby was drawn as a large, round, bright-white sprite so players wouldn't lose track of him on the Game Boy's blurry monochrome LCD."
+                    },
+                    {
+                        title: "Pokémon Trading Card Game (1998 — Dual-Mode GB Release)",
+                        url: "https://archive.org/embed/pokemon-trading-card-game_202503",
+                        controls: [
+                            { action: "Move / Navigate Menus", key: "Arrow Keys" },
+                            { action: "Confirm / Draw / Attack (A)", key: "L-Alt" },
+                            { action: "Cancel / Back (B)", key: "L-Ctrl" },
+                            { action: "Start", key: "1" },
+                            { action: "Select", key: "5" }
+                        ],
+                        howTo: "<strong>Dual-Mode 'Black Cartridge' Hardware:</strong> Nintendo shipped late-90s transitional games in black cartridges containing both 1989 monochrome code and GBC color palettes—so the exact same cartridge ran in 4-shade monochrome on an original Game Boy."
+                    },
+                    {
+                        title: "Donkey Kong Land (1995 — Portable DKC Showcase)",
+                        url: "https://archive.org/embed/dk_gb_2",
+                        controls: [
+                            { action: "Move / Duck", key: "Arrow Keys" },
+                            { action: "Jump (A)", key: "L-Alt" },
+                            { action: "Roll / Run / Grab (B)", key: "L-Ctrl" },
+                            { action: "Start / Pause", key: "1" },
+                            { action: "Swap DK & Diddy", key: "5" }
+                        ],
+                        howTo: "<strong>16-Bit Art Squeezed onto 4 Shades of Gray:</strong> Rare converted <em>Donkey Kong Country</em>'s pre-rendered 3D models into 4-shade monochrome pixel art with all-new levels. Press <strong>1</strong> on the title screen to start."
+                    },
+                    {
+                        title: "Game & Watch Gallery (1997 — Segmented LCD Tribute)",
+                        url: "https://archive.org/embed/gamewatch_gb",
+                        controls: [
+                            { action: "Move / Navigate", key: "Arrow Keys" },
+                            { action: "Action / Confirm (A)", key: "L-Alt" },
+                            { action: "Action / Back (B)", key: "L-Ctrl" },
+                            { action: "Start / Pause", key: "1" },
+                            { action: "Select", key: "5" }
+                        ],
+                        howTo: "<strong>1980 Segmented LCD vs. 1989 Pixel Grid:</strong> Celebrates Gunpei Yokoi's 1980 <em>Game &amp; Watch</em> handhelds—lets you play <em>Manhole</em>, <em>Fire</em>, <em>Octopus</em>, and <em>Oil Panic</em> in either 1980 segmented-LCD style or updated Mario mode."
                     }
                 ]
             },
@@ -404,6 +463,17 @@
                 historyNote: "<strong>The Backlight Battery Penalty:</strong> Essentially a portable Sega Master System, the Game Gear featured a bright, full-color screen you could play in the dark—but its miniature fluorescent backlight tube drained 6 AA batteries in just 3 to 4 hours.",
                 games: [
                     {
+                        title: "Sonic & Tails / Sonic Chaos (1993 Sega Build)",
+                        url: "https://archive.org/embed/sonictailsdemojp",
+                        controls: [
+                            { action: "Move / Crouch", key: "Arrow Keys" },
+                            { action: "Jump / Spin Dash (Button 1)", key: "L-Ctrl" },
+                            { action: "Jump / Action (Button 2)", key: "L-Alt" },
+                            { action: "Start / Pause", key: "1" }
+                        ],
+                        howTo: "<strong>16-Bit Mascot Speed on an 8-Bit Color Handheld:</strong> Sega's 1993 build of <em>Sonic &amp; Tails</em> (released in North America as <em>Sonic Chaos</em>) brought Spin Dash physics and bright Zone palettes to the Game Gear's backlit screen. Press <strong>1</strong> to start."
+                    },
+                    {
                         title: "Puyo Puyo (1993 — Sega's Flagship Head-to-Head Puzzler)",
                         url: "https://archive.org/embed/puyo_gg",
                         controls: [
@@ -413,28 +483,6 @@
                             { action: "Start / Pause", key: "1" }
                         ],
                         howTo: "<strong>Color Matching on a Color Handheld:</strong> Sega's answer to <em>Tetris</em> relied on bright color-coded blobs (red, green, blue, yellow) that would have been nearly impossible to tell apart on the original monochrome Game Boy. Press <strong>1</strong> to start."
-                    },
-                    {
-                        title: "Ascend (Game Gear Arcade Platformer)",
-                        url: "https://archive.org/embed/ascend_gg",
-                        controls: [
-                            { action: "Move / Climb Ladders", key: "Arrow Keys" },
-                            { action: "Jump (Button 1)", key: "L-Ctrl" },
-                            { action: "Action (Button 2)", key: "L-Alt" },
-                            { action: "Start", key: "1" }
-                        ],
-                        howTo: "<strong>Single-Screen Arcade Action:</strong> Climb to the top floor while dodging patrolling enemies and trapping monsters by jumping beneath blocks. Press <strong>1</strong> on the title screen to begin."
-                    },
-                    {
-                        title: "Svellas (Game Gear Maze & Star Collector)",
-                        url: "https://archive.org/embed/svellas_gg",
-                        controls: [
-                            { action: "Move", key: "Arrow Keys" },
-                            { action: "Action (Button 1)", key: "L-Ctrl" },
-                            { action: "Jump / Special (Button 2)", key: "L-Alt" },
-                            { action: "Start", key: "1" }
-                        ],
-                        howTo: "<strong>Fast Arcade Reflexes:</strong> Collect all stars across multi-tier stages while avoiding hazards. Shows off crisp color contrast against dark backgrounds on the Game Gear display."
                     }
                 ]
             },
@@ -466,28 +514,40 @@
                         howTo: "<strong>8-Bit Console Classic in Your Pocket:</strong> Squeezes the entire NES <em>Super Mario Bros.</em> (plus unlockable <em>Lost Levels</em>, Challenge Mode, and a world map) onto a 160×144 TFT screen. Press <strong>1</strong> to start."
                     },
                     {
-                        title: "Pokémon Trading Card Game (1998 / 2000 — GBC Hit)",
-                        url: "https://archive.org/embed/pokemon-trading-card-game_202503",
+                        title: "Tetris DX (1998 — Official GBC Launch Sequel)",
+                        url: "https://archive.org/embed/tetris-dx-world",
                         controls: [
-                            { action: "Move / Navigate Menus", key: "Arrow Keys" },
-                            { action: "Confirm / Draw / Attack (A)", key: "L-Alt" },
-                            { action: "Cancel / Back (B)", key: "L-Ctrl" },
-                            { action: "Start", key: "1" },
-                            { action: "Select", key: "5" }
-                        ],
-                        howTo: "<strong>Pokémania on GBC:</strong> Adapts the physical Wizards of the Coast card game with RPG overworld exploration, 8 Club Masters, and full color card art. Press <strong>1</strong> to start."
-                    },
-                    {
-                        title: "Kirby's Dream Land (GBC Colorized Backward Compatibility)",
-                        url: "https://archive.org/embed/kirby_gb_2a",
-                        controls: [
-                            { action: "Move / Float Up", key: "Arrow Keys" },
-                            { action: "Jump / Exhale Star (A)", key: "L-Alt" },
-                            { action: "Inhale / Spit (B)", key: "L-Ctrl" },
+                            { action: "Move / Hard Drop", key: "Arrow Keys" },
+                            { action: "Rotate Clockwise (A)", key: "L-Alt" },
+                            { action: "Rotate Counter-Clockwise (B)", key: "L-Ctrl" },
                             { action: "Start / Pause", key: "1" },
                             { action: "Select", key: "5" }
                         ],
-                        howTo: "<strong>Backward Compatibility Demo:</strong> The Game Boy Color included hardware color palettes for classic 1989–1997 monochrome cartridges—letting players recolor older games automatically on boot."
+                        howTo: "<strong>Active-Matrix TFT Upgrade:</strong> Nintendo's official 1998 Game Boy Color follow-up to <em>Tetris</em>—added crisp color blocks with zero motion blur, battery-backed SRAM to save high scores, and new Ultra and 40-Line modes."
+                    },
+                    {
+                        title: "Wario Land 3 (2000 — GBC-Exclusive 'Clear Cartridge')",
+                        url: "https://archive.org/embed/wario-land-3-world",
+                        controls: [
+                            { action: "Move / Duck", key: "Arrow Keys" },
+                            { action: "Jump (A)", key: "L-Alt" },
+                            { action: "Shoulder Bash (B)", key: "L-Ctrl" },
+                            { action: "Start / Map", key: "1" },
+                            { action: "Select", key: "5" }
+                        ],
+                        howTo: "<strong>GBC-Only Hardware Showcase:</strong> Shipped in a clear plastic cartridge that physically prevented insertion into an 1989 Game Boy, taking full advantage of the GBC's doubled CPU speed (8.38 MHz) and 56-color palette."
+                    },
+                    {
+                        title: "Super Mario Land (1989 — Colorized on GBC Hardware)",
+                        url: "https://archive.org/embed/super-mario-land-gb_202407",
+                        controls: [
+                            { action: "Move / Duck", key: "Arrow Keys" },
+                            { action: "Jump (A)", key: "L-Alt" },
+                            { action: "Run / Superball (B)", key: "L-Ctrl" },
+                            { action: "Start / Pause", key: "1" },
+                            { action: "Select", key: "5" }
+                        ],
+                        howTo: "<strong>Backward Compatibility Colorization:</strong> Designed by Gunpei Yokoi's team in 1989; the Game Boy Color's BIOS automatically assigned custom color palettes to classic cartridges so older games booted in color."
                     }
                 ]
             },
@@ -550,19 +610,16 @@
             const sys = HANDHELD_SYSTEMS[sysSelect.value];
             sysSelect.blur();
 
-            // Update CSS theme variables to match the selected handheld
             document.documentElement.style.setProperty("--sys-accent", sys.accent);
             document.documentElement.style.setProperty("--sys-shadow", sys.shadow);
 
             document.getElementById("consoleShortLabel").textContent = sys.shortName;
             document.getElementById("systemHistoryNote").innerHTML = sys.historyNote;
 
-            // Populate Hardware & LCD Specs
             document.getElementById("specsList").innerHTML = sys.specs.map(s =>
                 `<div class="spec-row"><span class="spec-label">${s.label}</span><span class="spec-val">${s.value}</span></div>`
             ).join("");
 
-            // Populate Game Dropdown for this system
             const gameSelect = document.getElementById("gameSelect");
             gameSelect.innerHTML = "";
             sys.games.forEach((game, idx) => {
@@ -587,6 +644,14 @@
 
             document.getElementById("gameHowTo").innerHTML = game.howTo;
             document.getElementById("handheldFrame").src = game.url;
+        }
+
+        function toggleTheater() {
+            const grid = document.getElementById("labGrid");
+            const btn = document.getElementById("theaterBtn");
+            const isTheater = grid.classList.toggle("theater-mode");
+            btn.classList.toggle("active", isTheater);
+            btn.innerHTML = isTheater ? "&#x2921; Show Sidebar" : "&#x2922; Large Screen";
         }
 
         function reloadGame() {
