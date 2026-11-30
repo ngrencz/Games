@@ -9,12 +9,19 @@
             --bg-dark: #14161f;
             --panel-bg: #1e2230;
             --panel-border: #32384d;
-            --p1-accent: #f59e0b;
-            --p1-shadow: #92400e;
-            --p2-accent: #38bdf8;
-            --p2-shadow: #0369a1;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
+
+            /* Player Accent Colors */
+            --p1-color: #f59e0b;
+            --p1-shadow: #92400e;
+            --p2-color: #38bdf8;
+            --p2-shadow: #0369a1;
+            --p3-color: #34d399;
+            --p3-shadow: #065f46;
+            --p4-color: #fb7185;
+            --p4-shadow: #9f1239;
+            --guide-color: #a78bfa;
         }
 
         * {
@@ -38,7 +45,7 @@
             width: 100%;
             background-color: #0d0f17;
             border-bottom: 3px solid var(--panel-border);
-            padding: 14px 24px;
+            padding: 12px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -61,8 +68,8 @@
 
         .system-badge {
             background-color: var(--panel-bg);
-            border: 2px solid var(--p1-accent);
-            color: var(--p1-accent);
+            border: 2px solid var(--p1-color);
+            color: var(--p1-color);
             padding: 6px 12px;
             border-radius: 6px;
             font-size: 13px;
@@ -71,23 +78,22 @@
             text-transform: uppercase;
         }
 
-        /* ================= MAIN WORKSPACE ================= */
+        /* ================= 3-COLUMN SYMMETRIC ARCADE LAYOUT ================= */
         .workspace {
             width: 100%;
-            max-width: 1120px;
-            padding: 24px 20px 40px 20px;
+            max-width: 1360px;
+            padding: 20px 16px 36px 16px;
         }
 
-        .arcade-grid {
-            display: flex;
-            gap: 24px;
-            align-items: flex-start;
+        .arcade-layout {
+            display: grid;
+            grid-template-columns: minmax(250px, 310px) 648px minmax(250px, 310px);
+            gap: 18px;
+            align-items: start;
             justify-content: center;
-            flex-wrap: wrap;
         }
 
-        .sidebar {
-            width: 350px;
+        .side-col {
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -97,79 +103,95 @@
             background-color: var(--panel-bg);
             border: 2px solid var(--panel-border);
             border-radius: 10px;
-            padding: 16px 18px;
+            padding: 14px 16px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
         }
 
         .card h2 {
-            margin: 0 0 12px 0;
-            font-size: 14px;
+            margin: 0 0 10px 0;
+            font-size: 13.5px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             border-bottom: 2px solid var(--panel-border);
-            padding-bottom: 8px;
+            padding-bottom: 7px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .p1-heading {
-            color: var(--p1-accent);
+        .char-tag {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: #111827;
+            color: #ffffff;
+            letter-spacing: 0.4px;
         }
 
-        .p2-heading {
-            color: var(--p2-accent);
-        }
-
-        .info-heading {
-            color: #a78bfa;
-        }
+        .p1-title { color: var(--p1-color); }
+        .p2-title { color: var(--p2-color); }
+        .p3-title { color: var(--p3-color); }
+        .p4-title { color: var(--p4-color); }
+        .guide-title { color: var(--guide-color); }
 
         .key-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 9px;
-            font-size: 14px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            gap: 8px;
         }
 
         .key-row:last-child {
             margin-bottom: 0;
         }
 
-        .key-badge {
+        .badge {
             font-family: 'Courier New', Courier, monospace;
-            background-color: var(--p1-accent);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        .badge-p1 {
+            background-color: var(--p1-color);
             color: #111827;
-            padding: 3px 9px;
-            border-radius: 5px;
-            font-weight: 800;
-            box-shadow: 0 3px 0 var(--p1-shadow);
+            box-shadow: 0 2px 0 var(--p1-shadow);
         }
 
-        .key-badge-p2 {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: var(--p2-accent);
+        .badge-p2 {
+            background-color: var(--p2-color);
             color: #0f172a;
-            padding: 3px 9px;
-            border-radius: 5px;
-            font-weight: 800;
-            box-shadow: 0 3px 0 var(--p2-shadow);
+            box-shadow: 0 2px 0 var(--p2-shadow);
         }
 
-        .howto-box {
-            background-color: #111827;
-            border-left: 4px solid #a78bfa;
-            border-radius: 6px;
-            padding: 10px 12px;
+        .badge-p3 {
+            background-color: var(--p3-color);
+            color: #064e3b;
+            box-shadow: 0 2px 0 var(--p3-shadow);
+        }
+
+        .badge-p4 {
+            background-color: var(--p4-color);
+            color: #111827;
+            box-shadow: 0 2px 0 var(--p4-shadow);
+        }
+
+        .inactive-player {
+            text-align: center;
+            padding: 18px 10px;
+            color: var(--text-muted);
             font-size: 13px;
-            line-height: 1.5;
-            color: #e2e8f0;
+            background-color: #141722;
+            border-radius: 6px;
+            border: 1px dashed var(--panel-border);
         }
 
-        .howto-box strong {
-            color: var(--p1-accent);
-        }
-
-        /* ================= RIGHT STAGE ================= */
-        .stage-column {
+        /* ================= CENTER STAGE & BOTTOM GUIDES ================= */
+        .center-col {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -190,7 +212,7 @@
             font-weight: 700;
             background-color: var(--panel-bg);
             color: #ffffff;
-            border: 2px solid var(--p1-accent);
+            border: 2px solid var(--p1-color);
             border-radius: 8px;
             cursor: pointer;
         }
@@ -213,8 +235,8 @@
         }
 
         .reload-btn:hover {
-            border-color: var(--p2-accent);
-            color: var(--p2-accent);
+            border-color: var(--p2-color);
+            color: var(--p2-color);
         }
 
         .screen-frame {
@@ -226,6 +248,71 @@
             background-color: #000000;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
         }
+
+        .bottom-guides {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .howto-box {
+            background-color: #111827;
+            border-left: 4px solid var(--guide-color);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .howto-box strong {
+            color: var(--p1-color);
+        }
+
+        .remap-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #e2e8f0;
+        }
+
+        .remap-list li {
+            margin-bottom: 5px;
+        }
+
+        .remap-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .kbd {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0d0f17;
+            border: 1px solid #475569;
+            color: #fcd34d;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Responsive wrap for smaller Chromebook screens */
+        @media (max-width: 1240px) {
+            .arcade-layout {
+                grid-template-columns: 1fr;
+                max-width: 680px;
+                margin: 0 auto;
+            }
+            .center-col {
+                order: -1;
+                width: 100%;
+            }
+            .side-col {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -234,35 +321,36 @@
     <header class="top-header">
         <div class="header-title">
             <h1>Room 106 Tech Talk: 1990s Arcade</h1>
-            <span>Classic Coin-Op &amp; 16-Bit Action — Mapped Controls &amp; 2-Player Guide</span>
+            <span>Classic Coin-Op Cabinets — Up to 4-Player Local Controls &amp; Remapping Guide</span>
         </div>
-        <div id="platformBadge" class="system-badge">Arcade (MAME)</div>
+        <div id="platformBadge" class="system-badge">4-Player Arcade</div>
     </header>
 
     <!-- ================= MAIN WORKSPACE ================= -->
     <main class="workspace">
-        <div class="arcade-grid">
+        <div class="arcade-layout">
 
-            <!-- Left Sidebar: Dynamic Controls & How-To -->
-            <aside class="sidebar">
+            <!-- LEFT SIDE: PLAYER 1 & PLAYER 2 -->
+            <aside class="side-col">
                 <div class="card">
-                    <h2 class="p1-heading">Player 1 Controls</h2>
+                    <h2 class="p1-title">
+                        <span>Player 1 Controls</span>
+                        <span id="p1CharTag" class="char-tag">P1</span>
+                    </h2>
                     <div id="p1ControlsList"></div>
                 </div>
 
                 <div class="card">
-                    <h2 class="p2-heading">Player 2 Controls (Co-Op / VS)</h2>
+                    <h2 class="p2-title">
+                        <span>Player 2 Controls</span>
+                        <span id="p2CharTag" class="char-tag">P2</span>
+                    </h2>
                     <div id="p2ControlsList"></div>
-                </div>
-
-                <div class="card">
-                    <h2 class="info-heading">How to Start &amp; Play</h2>
-                    <div id="gameHowTo" class="howto-box"></div>
                 </div>
             </aside>
 
-            <!-- Right Stage: Game Selector + Screen -->
-            <section class="stage-column">
+            <!-- CENTER STAGE: GAME SCREEN + INSTRUCTIONS + TAB REMAP -->
+            <section class="center-col">
                 <div class="picker-bar">
                     <select id="gameSelect" class="game-select" onchange="loadGame()"></select>
                     <button class="reload-btn" onclick="reloadGame()" title="Restart emulator if screen freezes">&#8635; Reload</button>
@@ -280,7 +368,45 @@
                         allowfullscreen>
                     </iframe>
                 </div>
+
+                <!-- Two Guide Boxes Underneath Screen -->
+                <div class="bottom-guides">
+                    <div class="card">
+                        <h2 class="guide-title">How to Start &amp; Select Characters</h2>
+                        <div id="gameHowTo" class="howto-box"></div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="guide-title">How to Remap Controls (TAB)</h2>
+                        <ol class="remap-list">
+                            <li>Click inside the game screen, then press <span class="kbd">TAB</span> on your keyboard to open the MAME menu.</li>
+                            <li>Use <span class="kbd">Up</span> / <span class="kbd">Down</span> Arrows to highlight <strong>Input (this Machine)</strong> and press <span class="kbd">Enter</span>.</li>
+                            <li>Highlight the player button you want to change and press <span class="kbd">Enter</span> (press <span class="kbd">Delete</span> first if you want to clear old keys).</li>
+                            <li>Press the new keyboard key you want to use (helpful on Chromebooks without a Numpad for P3/P4).</li>
+                            <li>Press <span class="kbd">ESC</span> twice to save and return to the game.</li>
+                        </ol>
+                    </div>
+                </div>
             </section>
+
+            <!-- RIGHT SIDE: PLAYER 3 & PLAYER 4 -->
+            <aside class="side-col">
+                <div class="card">
+                    <h2 class="p3-title">
+                        <span>Player 3 Controls</span>
+                        <span id="p3CharTag" class="char-tag">P3</span>
+                    </h2>
+                    <div id="p3ControlsList"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="p4-title">
+                        <span>Player 4 Controls</span>
+                        <span id="p4CharTag" class="char-tag">P4</span>
+                    </h2>
+                    <div id="p4ControlsList"></div>
+                </div>
+            </aside>
 
         </div>
     </main>
@@ -290,90 +416,165 @@
             {
                 id: "xmen",
                 name: "X-Men (1992 Coin-Op Arcade)",
-                platform: "Coin-Op Arcade",
+                platform: "4-Player Arcade",
                 url: "https://archive.org/embed/xmen_20250615_202506",
+                has4Players: true,
+                p1Tag: "Pick Hero",
+                p2Tag: "Pick Hero",
+                p3Tag: "Pick Hero",
+                p4Tag: "Pick Hero",
                 p1Controls: [
-                    { action: "Move", key: "Arrow Keys" },
-                    { action: "Attack", key: "L-Ctrl" },
+                    { action: "Move / Choose Hero", key: "Arrow Keys" },
+                    { action: "Attack / Confirm", key: "L-Ctrl" },
                     { action: "Jump", key: "L-Alt" },
                     { action: "Mutant Power", key: "Spacebar" },
-                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                    { action: "Insert Coin / Start", key: "5 / 1" }
                 ],
                 p2Controls: [
-                    { action: "Move", key: "R / F / D / G" },
-                    { action: "Attack", key: "A" },
+                    { action: "Move / Choose Hero", key: "R / F / D / G" },
+                    { action: "Attack / Confirm", key: "A" },
                     { action: "Jump", key: "S" },
                     { action: "Mutant Power", key: "Q" },
-                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                    { action: "Insert Coin / Start", key: "6 / 2" }
                 ],
-                howTo: "<strong>Starting 1P or 2P:</strong> Click inside the screen to boot. Press <strong>5</strong> to add a credit for Player 1, then press <strong>1</strong> to join as Cyclops. For a 2nd player on the same keyboard, press <strong>6</strong> for a P2 credit and <strong>2</strong> to join as Wolverine. Press <strong>Attack + Jump</strong> together for a flying jump kick."
+                p3Controls: [
+                    { action: "Move / Choose Hero", key: "I / K / J / L" },
+                    { action: "Attack / Confirm", key: "R-Ctrl" },
+                    { action: "Jump", key: "R-Shift" },
+                    { action: "Mutant Power", key: "Enter" },
+                    { action: "Insert Coin / Start", key: "7 / 3" }
+                ],
+                p4Controls: [
+                    { action: "Move / Choose Hero", key: "Num 8 / 2 / 4 / 6" },
+                    { action: "Attack / Confirm", key: "Num 0" },
+                    { action: "Jump", key: "Num ." },
+                    { action: "Mutant Power", key: "Num Enter" },
+                    { action: "Insert Coin / Start", key: "8 / 4" }
+                ],
+                howTo: "<strong>Choose Any Hero:</strong> Insert a coin for your slot (<span class='kbd'>5</span>, <span class='kbd'>6</span>, <span class='kbd'>7</span>, or <span class='kbd'>8</span>) and press your Start key (<span class='kbd'>1</span>, <span class='kbd'>2</span>, <span class='kbd'>3</span>, or <span class='kbd'>4</span>). On the Hero Select screen, use <strong>Left / Right</strong> to highlight Cyclops, Wolverine, Colossus, Storm, Nightcrawler, or Dazzler and press <strong>Attack</strong> to lock in!"
             },
             {
                 id: "simpsons",
                 name: "The Simpsons (1991 Coin-Op Arcade)",
-                platform: "Coin-Op Arcade",
+                platform: "4-Player Arcade",
                 url: "https://archive.org/embed/simpsons_mame",
+                has4Players: true,
+                p1Tag: "Marge (5 / 1)",
+                p2Tag: "Homer (6 / 2)",
+                p3Tag: "Bart (7 / 3)",
+                p4Tag: "Lisa (8 / 4)",
                 p1Controls: [
                     { action: "Move", key: "Arrow Keys" },
                     { action: "Attack", key: "L-Ctrl" },
                     { action: "Jump", key: "L-Alt" },
-                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                    { action: "Marge Coin / Start", key: "5 / 1" }
                 ],
                 p2Controls: [
                     { action: "Move", key: "R / F / D / G" },
                     { action: "Attack", key: "A" },
                     { action: "Jump", key: "S" },
-                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                    { action: "Homer Coin / Start", key: "6 / 2" }
                 ],
-                howTo: "<strong>Boot &amp; Co-Op Tip:</strong> On first launch, the cabinet runs a brief 5–10 second EEPROM self-test before the intro starts. Press <strong>5</strong> then <strong>1</strong> for Player 1 (Marge), and <strong>6</strong> then <strong>2</strong> for Player 2 (Homer). Press <strong>Attack + Jump</strong> together for a special attack, or stand next to your teammate to trigger a co-op team move."
+                p3Controls: [
+                    { action: "Move", key: "I / K / J / L" },
+                    { action: "Attack", key: "R-Ctrl" },
+                    { action: "Jump", key: "R-Shift" },
+                    { action: "Bart Coin / Start", key: "7 / 3" }
+                ],
+                p4Controls: [
+                    { action: "Move", key: "Num 8 / 2 / 4 / 6" },
+                    { action: "Attack", key: "Num 0" },
+                    { action: "Jump", key: "Num ." },
+                    { action: "Lisa Coin / Start", key: "8 / 4" }
+                ],
+                howTo: "<strong>Character Slots:</strong> Each coin slot picks a specific Simpson! Press <span class='kbd'>5</span> + <span class='kbd'>1</span> for <strong>Marge</strong>, <span class='kbd'>6</span> + <span class='kbd'>2</span> for <strong>Homer</strong>, <span class='kbd'>7</span> + <span class='kbd'>3</span> for <strong>Bart</strong>, or <span class='kbd'>8</span> + <span class='kbd'>4</span> for <strong>Lisa</strong>. (Allow 5–10 seconds for the cabinet's startup check on first load.)"
             },
             {
-                id: "tmnt_sega",
-                name: "TMNT: Turtles in Time (Sega Genesis)",
-                platform: "Sega Genesis",
-                url: "https://archive.org/embed/TMNT_Turles_in_Time",
+                id: "tmnt2",
+                name: "TMNT: Turtles in Time (1991 Coin-Op Arcade)",
+                platform: "4-Player Arcade",
+                url: "https://archive.org/embed/tmnt2_mame",
+                has4Players: true,
+                p1Tag: "Leo (5 / 1)",
+                p2Tag: "Mikey (6 / 2)",
+                p3Tag: "Donnie (7 / 3)",
+                p4Tag: "Raph (8 / 4)",
                 p1Controls: [
                     { action: "Move", key: "Arrow Keys" },
-                    { action: "Special Attack (A)", key: "L-Ctrl" },
-                    { action: "Attack (B)", key: "L-Alt" },
-                    { action: "Jump (C)", key: "Spacebar" },
-                    { action: "Start / Select", key: "1 / 5" }
+                    { action: "Attack", key: "L-Ctrl" },
+                    { action: "Jump", key: "L-Alt" },
+                    { action: "Leo Coin / Start", key: "5 / 1" }
                 ],
                 p2Controls: [
                     { action: "Move", key: "R / F / D / G" },
-                    { action: "Special Attack (A)", key: "A" },
-                    { action: "Attack (B)", key: "S" },
-                    { action: "Jump (C)", key: "Q" },
-                    { action: "P2 Start", key: "2" }
+                    { action: "Attack", key: "A" },
+                    { action: "Jump", key: "S" },
+                    { action: "Mikey Coin / Start", key: "6 / 2" }
                 ],
-                howTo: "<strong>Console Mode (No Coins Needed):</strong> Because this is a Sega Genesis port/hack, press <strong>1</strong> on the title screen to go straight to Turtle Select (press <strong>2</strong> on the character screen for 2-Player Co-Op). Tap <strong>Right, Right</strong> to dash and slam Foot Soldiers."
+                p3Controls: [
+                    { action: "Move", key: "I / K / J / L" },
+                    { action: "Attack", key: "R-Ctrl" },
+                    { action: "Jump", key: "R-Shift" },
+                    { action: "Donnie Coin / Start", key: "7 / 3" }
+                ],
+                p4Controls: [
+                    { action: "Move", key: "Num 8 / 2 / 4 / 6" },
+                    { action: "Attack", key: "Num 0" },
+                    { action: "Jump", key: "Num ." },
+                    { action: "Raph Coin / Start", key: "8 / 4" }
+                ],
+                howTo: "<strong>Pick Your Turtle:</strong> Each player slot controls a specific Turtle! Insert a coin and press Start for your Turtle: <span class='kbd'>5</span> + <span class='kbd'>1</span> = <strong>Leonardo</strong>, <span class='kbd'>6</span> + <span class='kbd'>2</span> = <strong>Michelangelo</strong>, <span class='kbd'>7</span> + <span class='kbd'>3</span> = <strong>Donatello</strong>, <span class='kbd'>8</span> + <span class='kbd'>4</span> = <strong>Raphael</strong>. Press <strong>Attack + Jump</strong> together for a special slam."
             },
             {
                 id: "nbajam",
                 name: "NBA Jam (1993 Coin-Op Arcade)",
-                platform: "Coin-Op Arcade",
+                platform: "4-Player Arcade (2v2)",
                 url: "https://archive.org/embed/arcade_nbajam",
+                has4Players: true,
+                p1Tag: "Team 1 (5 / 1)",
+                p2Tag: "Team 1 (6 / 2)",
+                p3Tag: "Team 2 (7 / 3)",
+                p4Tag: "Team 2 (8 / 4)",
                 p1Controls: [
                     { action: "Move", key: "Arrow Keys" },
                     { action: "Shoot / Block", key: "L-Ctrl" },
                     { action: "Pass / Steal", key: "L-Alt" },
                     { action: "Turbo (Dunk / Shove)", key: "Spacebar" },
-                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                    { action: "Insert Coin / Start", key: "5 / 1" }
                 ],
                 p2Controls: [
                     { action: "Move", key: "R / F / D / G" },
                     { action: "Shoot / Block", key: "A" },
                     { action: "Pass / Steal", key: "S" },
                     { action: "Turbo (Dunk / Shove)", key: "Q" },
-                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                    { action: "Insert Coin / Start", key: "6 / 2" }
                 ],
-                howTo: "<strong>He's on Fire!</strong> Press <strong>5</strong> then <strong>1</strong> for Player 1 (and <strong>6</strong> then <strong>2</strong> for Player 2). Hold <strong>Turbo</strong> while driving to the hoop and press <strong>Shoot</strong> for high-flying dunks, or tap <strong>Turbo + Steal</strong> on defense to shove. Make 3 baskets in a row with one player to catch fire!"
+                p3Controls: [
+                    { action: "Move", key: "I / K / J / L" },
+                    { action: "Shoot / Block", key: "R-Ctrl" },
+                    { action: "Pass / Steal", key: "R-Shift" },
+                    { action: "Turbo (Dunk / Shove)", key: "Enter" },
+                    { action: "Insert Coin / Start", key: "7 / 3" }
+                ],
+                p4Controls: [
+                    { action: "Move", key: "Num 8 / 2 / 4 / 6" },
+                    { action: "Shoot / Block", key: "Num 0" },
+                    { action: "Pass / Steal", key: "Num ." },
+                    { action: "Turbo (Dunk / Shove)", key: "Num Enter" },
+                    { action: "Insert Coin / Start", key: "8 / 4" }
+                ],
+                howTo: "<strong>2-on-2 Hoops:</strong> Players 1 &amp; 2 (<span class='kbd'>5/1</span> &amp; <span class='kbd'>6/2</span>) play on the left team; Players 3 &amp; 4 (<span class='kbd'>7/3</span> &amp; <span class='kbd'>8/4</span>) play on the right team. Hold <strong>Turbo</strong> while driving and press <strong>Shoot</strong> to dunk, or tap <strong>Turbo + Steal</strong> on defense to shove. Score 3 times in a row to catch fire!"
             },
             {
                 id: "pbobblen",
                 name: "Puzzle Bobble / Bust-A-Move (1994 Arcade)",
-                platform: "Coin-Op Arcade",
+                platform: "2-Player Arcade",
                 url: "https://archive.org/embed/arcade_pbobblen",
+                has4Players: false,
+                p1Tag: "1P (5 / 1)",
+                p2Tag: "2P VS (6 / 2)",
+                p3Tag: "Inactive",
+                p4Tag: "Inactive",
                 p1Controls: [
                     { action: "Aim Launcher", key: "Left / Right Arrows" },
                     { action: "Fire Bubble", key: "L-Ctrl" },
@@ -382,9 +583,11 @@
                 p2Controls: [
                     { action: "Aim Launcher", key: "D / G" },
                     { action: "Fire Bubble", key: "A" },
-                    { action: "2P Versus Start", key: "2" }
+                    { action: "Insert Coin / 2P Start", key: "6 / 2" }
                 ],
-                howTo: "<strong>How to Play:</strong> Press <strong>5</strong> to insert coins, then press <strong>1</strong> for Solo Puzzle Mode or <strong>2</strong> for 2-Player Head-to-Head Versus. Aim with <strong>Left / Right</strong> and press <strong>Fire Bubble</strong> to match 3 or more bubbles of the same color before the ceiling drops."
+                p3Controls: [],
+                p4Controls: [],
+                howTo: "<strong>Solo or 2-Player Versus:</strong> Press <span class='kbd'>5</span> to insert credits, then press <span class='kbd'>1</span> for Solo Puzzle Mode or <span class='kbd'>2</span> for 2-Player Versus. Aim with <strong>Left / Right</strong> and press <strong>Fire Bubble</strong> to match 3+ bubbles of the same color before the ceiling drops."
             }
         ];
 
@@ -399,6 +602,17 @@
             loadGame();
         }
 
+        function renderControls(elementId, controlsList, badgeClass) {
+            const container = document.getElementById(elementId);
+            if (!controlsList || controlsList.length === 0) {
+                container.innerHTML = `<div class="inactive-player">2-Player Cabinet Only<br>(P3 &amp; P4 Not Used)</div>`;
+                return;
+            }
+            container.innerHTML = controlsList.map(c =>
+                `<div class="key-row"><span>${c.action}</span><span class="badge ${badgeClass}">${c.key}</span></div>`
+            ).join("");
+        }
+
         function loadGame() {
             const select = document.getElementById("gameSelect");
             const game = ARCADE_ROSTER[select.value];
@@ -406,13 +620,15 @@
 
             document.getElementById("platformBadge").textContent = game.platform;
 
-            document.getElementById("p1ControlsList").innerHTML = game.p1Controls.map(c =>
-                `<div class="key-row"><span>${c.action}</span><span class="key-badge">${c.key}</span></div>`
-            ).join("");
+            document.getElementById("p1CharTag").textContent = game.p1Tag;
+            document.getElementById("p2CharTag").textContent = game.p2Tag;
+            document.getElementById("p3CharTag").textContent = game.p3Tag;
+            document.getElementById("p4CharTag").textContent = game.p4Tag;
 
-            document.getElementById("p2ControlsList").innerHTML = game.p2Controls.map(c =>
-                `<div class="key-row"><span>${c.action}</span><span class="key-badge-p2">${c.key}</span></div>`
-            ).join("");
+            renderControls("p1ControlsList", game.p1Controls, "badge-p1");
+            renderControls("p2ControlsList", game.p2Controls, "badge-p2");
+            renderControls("p3ControlsList", game.p3Controls, "badge-p3");
+            renderControls("p4ControlsList", game.p4Controls, "badge-p4");
 
             document.getElementById("gameHowTo").innerHTML = game.howTo;
             document.getElementById("arcadeFrame").src = game.url;
