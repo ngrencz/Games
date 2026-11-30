@@ -1,3 +1,21 @@
+Good catch on the keys—and you just ran into one of the most infamous quirks in NES history on *Metroid*.
+
+### Why *Metroid* Wouldn't Let You Press Down
+
+On the original 1987 *Metroid* cartridge, **the D-Pad / Arrow Keys do not work on the Start/Continue menu.** You have to press **Select (`5`)** to move the cursor down to `CONTINUE`, and then press **Start (`1`)**.
+
+### Standalone *Contra* Status
+
+I searched Archive.org for a standalone browser-playable NES *Contra (USA)*, and right now there isn't one available to embed:
+
+* The standalone NES *Contra* uploads are either **download-only `.zip` files** or **access-restricted** (like the *Contra Test Prototype*).
+* The only standalone playable *Contra* (`contra_20250724`) is the **1987 Arcade version**, which didn't have the Konami Code.
+
+I left the `1200-in-1` entry at the bottom of Mode 1 with the corrected MAME keys so you still have it handy, removed *Sonic 2* from Mode 1, switched **every single game** in both modes over to the working MAME keys (`1`, `5`, `L-Ctrl`, `L-Alt`, `Arrow Keys`), and added step-by-step **How to Enter** instructions plus extra continue codes for *Punch-Out!!* and *Metroid* (including *Metroid*'s real developer God Mode code, `NARPAS SWORD0`).
+
+---
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,7 +135,7 @@
         }
 
         .sidebar {
-            width: 340px;
+            width: 350px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -159,13 +177,28 @@
             box-shadow: 0 3px 0 var(--accent-shadow);
         }
 
+        .howto-box {
+            background-color: #111827;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .howto-box strong {
+            color: #38bdf8;
+        }
+
         .cheat-box {
             background-color: #121521;
             border-left: 4px solid var(--accent);
             border-radius: 6px;
-            padding: 12px;
+            padding: 10px 12px;
             font-size: 13.5px;
-            line-height: 1.5;
+            line-height: 1.45;
             margin-bottom: 10px;
         }
 
@@ -176,7 +209,7 @@
         .cheat-title {
             font-weight: 800;
             color: #ffffff;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             display: block;
         }
 
@@ -185,14 +218,15 @@
             color: #fcd34d;
             font-weight: 700;
             display: block;
-            margin: 4px 0;
+            margin: 3px 0;
+            font-size: 14px;
         }
 
         .cheat-note {
             font-size: 12px;
             color: var(--text-muted);
             display: block;
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
         .stage-column {
@@ -452,6 +486,7 @@
 
                 <div class="card">
                     <h2>Known Cheat Codes</h2>
+                    <div id="builtinHowTo" class="howto-box"></div>
                     <div id="builtinCheatsList"></div>
                 </div>
             </aside>
@@ -549,7 +584,7 @@
 
     <script>
         /* =====================================================================
-           DATA: MODE 1 — BUILT-IN CHEAT CODES (Single-Key Action Controls)
+           DATA: MODE 1 — BUILT-IN CHEAT CODES (Standard MAME Keys Only)
         ===================================================================== */
         const BUILTIN_GAMES = [
             {
@@ -559,16 +594,37 @@
                 url: "https://archive.org/embed/mike-tysons-punch-out-usa-rev-a",
                 controls: [
                     { action: "Dodge / Duck", key: "Arrow Keys" },
-                    { action: "Left Punch", key: "L-Ctrl" },
-                    { action: "Right Punch", key: "L-Alt" },
+                    { action: "Right Punch / Place Number", key: "L-Ctrl" },
+                    { action: "Left Punch / Backspace", key: "L-Alt" },
                     { action: "Start / Star Punch", key: "1" },
-                    { action: "Remap Keys", key: "TAB" }
+                    { action: "Select Menu Option", key: "5" }
                 ],
+                howTo: "<strong>How to Enter Passwords:</strong> Press <strong>1</strong> on the title screen, then press <strong>5</strong> to highlight <strong>CONTINUE</strong> and press <strong>1</strong>. Use <strong>Left / Right Arrows</strong> to change the digit, press <strong>L-Ctrl</strong> to place it and move to the next box, and press <strong>1</strong> when all 10 digits are entered.",
                 cheats: [
                     {
                         title: "Jump Straight to Mike Tyson",
-                        keys: "Password: 007 373 5963",
-                        note: "Choose CONTINUE on the title screen, enter the numbers using Arrow Keys + L-Alt, then press 1."
+                        keys: "007 373 5963",
+                        note: "Skips every circuit and puts you directly in the championship bout."
+                    },
+                    {
+                        title: "Major Circuit (Don Flamenco)",
+                        keys: "005 737 5423",
+                        note: "Starts you at the beginning of the Major Circuit."
+                    },
+                    {
+                        title: "World Circuit (Piston Honda 2)",
+                        keys: "777 807 3454",
+                        note: "Starts you at the beginning of the World Circuit."
+                    },
+                    {
+                        title: "Super Macho Man (99W - 0L)",
+                        keys: "940 861 8538",
+                        note: "Jumps to the final World Circuit boss with a 99-0 record."
+                    },
+                    {
+                        title: "Secret Busy Signal Easter Egg",
+                        keys: "800 422 2602",
+                        note: "Nintendo's old 1-800 customer service number — triggers a hidden phone busy signal!"
                     }
                 ]
             },
@@ -579,35 +635,22 @@
                 url: "https://archive.org/embed/metroid_20240911_1811",
                 controls: [
                     { action: "Move / Aim Up", key: "Arrow Keys" },
-                    { action: "Jump", key: "X" },
-                    { action: "Shoot / Bomb", key: "Z" },
-                    { action: "Switch to Missiles", key: "R-Shift" },
-                    { action: "Start / Pause", key: "Enter" }
+                    { action: "Jump / Place Letter", key: "L-Ctrl" },
+                    { action: "Shoot / Backspace", key: "L-Alt" },
+                    { action: "Start / Confirm Code", key: "1" },
+                    { action: "Move to CONTINUE / Missiles", key: "5" }
                 ],
+                howTo: "<strong>How to Enter Passwords:</strong> Press <strong>1</strong> on the title screen. <em>Arrow keys won't work here!</em> Press <strong>5</strong> to move the cursor down to <strong>CONTINUE</strong>, then press <strong>1</strong>. Use <strong>Arrow Keys</strong> to highlight a letter, press <strong>L-Ctrl</strong> to place it, <strong>L-Alt</strong> to erase, and <strong>1</strong> when done.",
                 cheats: [
+                    {
+                        title: "Developer God Mode (Invincible)",
+                        keys: "Top: NARPAS SWORD0 | Bottom: 000000 000000",
+                        note: "Infinite health, infinite missiles, Ice Beam, and all power-ups. (The 0 after SWORD and the entire bottom row are zeroes.)"
+                    },
                     {
                         title: "Suitless Samus + Late-Game Gear",
-                        keys: "Top Row: JUSTIN BAILEY",
-                        note: "Choose CONTINUE, type JUSTIN BAILEY on the top row, fill the bottom row with hyphens (------ ------), then press Enter."
-                    }
-                ]
-            },
-            {
-                id: "sonic2",
-                name: "Sonic the Hedgehog 2 (Sega Genesis)",
-                console: "Sega Genesis",
-                url: "https://archive.org/embed/Sonic_the_Hedgehog_2_JUE_",
-                controls: [
-                    { action: "Move / Crouch", key: "Arrow Keys" },
-                    { action: "Jump / Spin Dash", key: "L-Ctrl" },
-                    { action: "Start / Pause", key: "1" },
-                    { action: "Remap Keys", key: "TAB" }
-                ],
-                cheats: [
-                    {
-                        title: "Level Select (Yuji Naka's Birthday)",
-                        keys: "Sound Test: 19, 65, 09, 17",
-                        note: "Go to Options -> Sound Test and play those 4 tracks (listen for a ring chime). CHROMEBOOK TIP: Press TAB and remap Button A to Z before doing the final step (Hold Z + Press 1 on the Title Screen) so Chrome doesn't switch tabs!"
+                        keys: "Top: JUSTIN BAILEY | Bottom: ------ ------",
+                        note: "Spawns Samus without her Power Suit, equipped with Screw Attack, Varia, Wave Beam, and 255 missiles."
                     }
                 ]
             },
@@ -618,23 +661,24 @@
                 url: "https://archive.org/embed/1200-in-1-j-p-1_202309",
                 controls: [
                     { action: "Move / Aim", key: "Arrow Keys" },
-                    { action: "Shoot", key: "L-Ctrl" },
-                    { action: "Jump", key: "L-Alt" },
+                    { action: "Jump", key: "L-Ctrl" },
+                    { action: "Shoot", key: "L-Alt" },
                     { action: "Start / Pause", key: "1" },
                     { action: "Reset Menu", key: "F3" }
                 ],
+                howTo: "<strong>How to Enter:</strong> Select Contra from the multicart menu. Enter the sequence quickly while the title screen is sliding in, before the demo begins.",
                 cheats: [
                     {
                         title: "The Konami Code (30 Lives)",
-                        keys: "Up, Up, Down, Down, Left, Right, Left, Right, L-Ctrl, L-Alt, 1",
-                        note: "Enter quickly while the Contra title screen is sliding in. (Note: Some bootleg menu versions already pre-load extra lives.)"
+                        keys: "Up, Up, Down, Down, Left, Right, Left, Right, L-Alt, L-Ctrl, 1",
+                        note: "Note: Some bootleg menu versions already pre-load extra lives from the menu."
                     }
                 ]
             }
         ];
 
         /* =====================================================================
-           DATA: MODE 2 — GAME GENIE SIMULATOR (ROM-Swapping Engine)
+           DATA: MODE 2 — GAME GENIE SIMULATOR (Standard MAME Keys Only)
         ===================================================================== */
         const GENIE_GAMES = [
             {
@@ -643,15 +687,15 @@
                 normalUrl: "https://archive.org/embed/super-mario-bros.-3-usa_202401",
                 controls: [
                     { action: "Move / Duck", key: "Arrow Keys" },
-                    { action: "Jump", key: "X" },
-                    { action: "Run / Fireball", key: "Z" },
-                    { action: "Start / Pause", key: "Enter" },
-                    { action: "Swap Power-Up (Debug)", key: "R-Shift" }
+                    { action: "Jump", key: "L-Ctrl" },
+                    { action: "Run / Fireball", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Swap Power-Up (Debug)", key: "5" }
                 ],
                 codes: [
                     {
                         code: "KKKZSPIU",
-                        effect: "Debug Mode & All Power-Ups (Infinite Time, All P-Wings, press R-Shift to cycle suits)",
+                        effect: "Debug Mode & All Power-Ups (Infinite Time, All P-Wings, press 5 to cycle suits)",
                         url: "https://archive.org/embed/super-mario-bros.-3-debug-menu-smb-3-prg-0-hack_202504"
                     },
                     {
@@ -723,10 +767,10 @@
                 normalUrl: "https://archive.org/embed/super-mario-world-usa_202406",
                 controls: [
                     { action: "Move / Duck", key: "Arrow Keys" },
-                    { action: "Jump", key: "Z" },
-                    { action: "Spin Jump", key: "X" },
-                    { action: "Run / Grab", key: "A" },
-                    { action: "Start / Pause", key: "Enter" }
+                    { action: "Jump", key: "L-Ctrl" },
+                    { action: "Run / Grab", key: "L-Alt" },
+                    { action: "Spin Jump", key: "Spacebar" },
+                    { action: "Start / Pause", key: "1" }
                 ],
                 codes: [
                     {
@@ -772,12 +816,10 @@
             if (mode === "genie") {
                 builtinView.classList.add("hidden");
                 genieView.classList.remove("hidden");
-                // Stop audio from Mode 1 iframe while in Mode 2
                 document.getElementById("builtinFrame").src = "";
             } else {
                 genieView.classList.add("hidden");
                 builtinView.classList.remove("hidden");
-                // Stop audio from Mode 2 iframe and reload Mode 1
                 document.getElementById("genieFrame").src = "";
                 returnToGenieScreen();
                 loadBuiltinGame();
@@ -799,6 +841,9 @@
             controlsDiv.innerHTML = game.controls.map(c =>
                 `<div class="key-row"><span>${c.action}</span><span class="key-badge">${c.key}</span></div>`
             ).join("");
+
+            // Render How-To Box
+            document.getElementById("builtinHowTo").innerHTML = game.howTo;
 
             // Render Cheat Codes
             const cheatsDiv = document.getElementById("builtinCheatsList");
@@ -822,10 +867,8 @@
             const game = GENIE_GAMES[select.value];
             select.blur();
 
-            // Reset back to the Game Genie blue screen
             returnToGenieScreen();
 
-            // Update Prompt & Normal Button visibility
             document.getElementById("genieGamePrompt").textContent = "ENTER CODE FOR " + game.name.toUpperCase();
             const normalBtn = document.getElementById("genieNormalBtn");
             if (game.normalUrl) {
@@ -911,3 +954,5 @@
     </script>
 </body>
 </html>
+
+```
