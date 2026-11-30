@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 106 Tech Talk: 1990s Arcade</title>
+    <style>
+        :root {
+            --bg-dark: #14161f;
+            --panel-bg: #1e2230;
+            --panel-border: #32384d;
+            --p1-accent: #f59e0b;
+            --p1-shadow: #92400e;
+            --p2-accent: #38bdf8;
+            --p2-shadow: #0369a1;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ================= TOP HEADER ================= */
+        .top-header {
+            width: 100%;
+            background-color: #0d0f17;
+            border-bottom: 3px solid var(--panel-border);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .header-title span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .system-badge {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--p1-accent);
+            color: var(--p1-accent);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ================= MAIN WORKSPACE ================= */
+        .workspace {
+            width: 100%;
+            max-width: 1120px;
+            padding: 24px 20px 40px 20px;
+        }
+
+        .arcade-grid {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .sidebar {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h2 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--panel-border);
+            padding-bottom: 8px;
+        }
+
+        .p1-heading {
+            color: var(--p1-accent);
+        }
+
+        .p2-heading {
+            color: var(--p2-accent);
+        }
+
+        .info-heading {
+            color: #a78bfa;
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        .key-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .key-badge {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--p1-accent);
+            color: #111827;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--p1-shadow);
+        }
+
+        .key-badge-p2 {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--p2-accent);
+            color: #0f172a;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--p2-shadow);
+        }
+
+        .howto-box {
+            background-color: #111827;
+            border-left: 4px solid #a78bfa;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .howto-box strong {
+            color: var(--p1-accent);
+        }
+
+        /* ================= RIGHT STAGE ================= */
+        .stage-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 648px;
+        }
+
+        .picker-bar {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+        }
+
+        .game-select {
+            flex: 1;
+            padding: 11px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background-color: var(--panel-bg);
+            color: #ffffff;
+            border: 2px solid var(--p1-accent);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .game-select:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        .reload-btn {
+            background-color: var(--panel-bg);
+            color: var(--text-main);
+            border: 2px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .reload-btn:hover {
+            border-color: var(--p2-accent);
+            color: var(--p2-accent);
+        }
+
+        .screen-frame {
+            width: 648px;
+            height: 488px;
+            border: 4px solid var(--panel-border);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-title">
+            <h1>Room 106 Tech Talk: 1990s Arcade</h1>
+            <span>Classic Coin-Op &amp; 16-Bit Action — Mapped Controls &amp; 2-Player Guide</span>
+        </div>
+        <div id="platformBadge" class="system-badge">Arcade (MAME)</div>
+    </header>
+
+    <!-- ================= MAIN WORKSPACE ================= -->
+    <main class="workspace">
+        <div class="arcade-grid">
+
+            <!-- Left Sidebar: Dynamic Controls & How-To -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h2 class="p1-heading">Player 1 Controls</h2>
+                    <div id="p1ControlsList"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="p2-heading">Player 2 Controls (Co-Op / VS)</h2>
+                    <div id="p2ControlsList"></div>
+                </div>
+
+                <div class="card">
+                    <h2 class="info-heading">How to Start &amp; Play</h2>
+                    <div id="gameHowTo" class="howto-box"></div>
+                </div>
+            </aside>
+
+            <!-- Right Stage: Game Selector + Screen -->
+            <section class="stage-column">
+                <div class="picker-bar">
+                    <select id="gameSelect" class="game-select" onchange="loadGame()"></select>
+                    <button class="reload-btn" onclick="reloadGame()" title="Restart emulator if screen freezes">&#8635; Reload</button>
+                </div>
+
+                <div class="screen-frame">
+                    <iframe
+                        id="arcadeFrame"
+                        src=""
+                        width="640"
+                        height="480"
+                        frameborder="0"
+                        webkitallowfullscreen="true"
+                        mozallowfullscreen="true"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const ARCADE_ROSTER = [
+            {
+                id: "xmen",
+                name: "X-Men (1992 Coin-Op Arcade)",
+                platform: "Coin-Op Arcade",
+                url: "https://archive.org/embed/xmen_20250615_202506",
+                p1Controls: [
+                    { action: "Move", key: "Arrow Keys" },
+                    { action: "Attack", key: "L-Ctrl" },
+                    { action: "Jump", key: "L-Alt" },
+                    { action: "Mutant Power", key: "Spacebar" },
+                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                ],
+                p2Controls: [
+                    { action: "Move", key: "R / F / D / G" },
+                    { action: "Attack", key: "A" },
+                    { action: "Jump", key: "S" },
+                    { action: "Mutant Power", key: "Q" },
+                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                ],
+                howTo: "<strong>Starting 1P or 2P:</strong> Click inside the screen to boot. Press <strong>5</strong> to add a credit for Player 1, then press <strong>1</strong> to join as Cyclops. For a 2nd player on the same keyboard, press <strong>6</strong> for a P2 credit and <strong>2</strong> to join as Wolverine. Press <strong>Attack + Jump</strong> together for a flying jump kick."
+            },
+            {
+                id: "simpsons",
+                name: "The Simpsons (1991 Coin-Op Arcade)",
+                platform: "Coin-Op Arcade",
+                url: "https://archive.org/embed/simpsons_mame",
+                p1Controls: [
+                    { action: "Move", key: "Arrow Keys" },
+                    { action: "Attack", key: "L-Ctrl" },
+                    { action: "Jump", key: "L-Alt" },
+                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                ],
+                p2Controls: [
+                    { action: "Move", key: "R / F / D / G" },
+                    { action: "Attack", key: "A" },
+                    { action: "Jump", key: "S" },
+                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                ],
+                howTo: "<strong>Boot &amp; Co-Op Tip:</strong> On first launch, the cabinet runs a brief 5–10 second EEPROM self-test before the intro starts. Press <strong>5</strong> then <strong>1</strong> for Player 1 (Marge), and <strong>6</strong> then <strong>2</strong> for Player 2 (Homer). Press <strong>Attack + Jump</strong> together for a special attack, or stand next to your teammate to trigger a co-op team move."
+            },
+            {
+                id: "tmnt_sega",
+                name: "TMNT: Turtles in Time (Sega Genesis)",
+                platform: "Sega Genesis",
+                url: "https://archive.org/embed/TMNT_Turles_in_Time",
+                p1Controls: [
+                    { action: "Move", key: "Arrow Keys" },
+                    { action: "Special Attack (A)", key: "L-Ctrl" },
+                    { action: "Attack (B)", key: "L-Alt" },
+                    { action: "Jump (C)", key: "Spacebar" },
+                    { action: "Start / Select", key: "1 / 5" }
+                ],
+                p2Controls: [
+                    { action: "Move", key: "R / F / D / G" },
+                    { action: "Special Attack (A)", key: "A" },
+                    { action: "Attack (B)", key: "S" },
+                    { action: "Jump (C)", key: "Q" },
+                    { action: "P2 Start", key: "2" }
+                ],
+                howTo: "<strong>Console Mode (No Coins Needed):</strong> Because this is a Sega Genesis port/hack, press <strong>1</strong> on the title screen to go straight to Turtle Select (press <strong>2</strong> on the character screen for 2-Player Co-Op). Tap <strong>Right, Right</strong> to dash and slam Foot Soldiers."
+            },
+            {
+                id: "nbajam",
+                name: "NBA Jam (1993 Coin-Op Arcade)",
+                platform: "Coin-Op Arcade",
+                url: "https://archive.org/embed/arcade_nbajam",
+                p1Controls: [
+                    { action: "Move", key: "Arrow Keys" },
+                    { action: "Shoot / Block", key: "L-Ctrl" },
+                    { action: "Pass / Steal", key: "L-Alt" },
+                    { action: "Turbo (Dunk / Shove)", key: "Spacebar" },
+                    { action: "Insert P1 Coin / P1 Start", key: "5 / 1" }
+                ],
+                p2Controls: [
+                    { action: "Move", key: "R / F / D / G" },
+                    { action: "Shoot / Block", key: "A" },
+                    { action: "Pass / Steal", key: "S" },
+                    { action: "Turbo (Dunk / Shove)", key: "Q" },
+                    { action: "Insert P2 Coin / P2 Start", key: "6 / 2" }
+                ],
+                howTo: "<strong>He's on Fire!</strong> Press <strong>5</strong> then <strong>1</strong> for Player 1 (and <strong>6</strong> then <strong>2</strong> for Player 2). Hold <strong>Turbo</strong> while driving to the hoop and press <strong>Shoot</strong> for high-flying dunks, or tap <strong>Turbo + Steal</strong> on defense to shove. Make 3 baskets in a row with one player to catch fire!"
+            },
+            {
+                id: "pbobblen",
+                name: "Puzzle Bobble / Bust-A-Move (1994 Arcade)",
+                platform: "Coin-Op Arcade",
+                url: "https://archive.org/embed/arcade_pbobblen",
+                p1Controls: [
+                    { action: "Aim Launcher", key: "Left / Right Arrows" },
+                    { action: "Fire Bubble", key: "L-Ctrl" },
+                    { action: "Insert Coin / 1P Start", key: "5 / 1" }
+                ],
+                p2Controls: [
+                    { action: "Aim Launcher", key: "D / G" },
+                    { action: "Fire Bubble", key: "A" },
+                    { action: "2P Versus Start", key: "2" }
+                ],
+                howTo: "<strong>How to Play:</strong> Press <strong>5</strong> to insert coins, then press <strong>1</strong> for Solo Puzzle Mode or <strong>2</strong> for 2-Player Head-to-Head Versus. Aim with <strong>Left / Right</strong> and press <strong>Fire Bubble</strong> to match 3 or more bubbles of the same color before the ceiling drops."
+            }
+        ];
+
+        function init() {
+            const select = document.getElementById("gameSelect");
+            ARCADE_ROSTER.forEach((game, index) => {
+                const opt = document.createElement("option");
+                opt.value = index;
+                opt.textContent = game.name;
+                select.appendChild(opt);
+            });
+            loadGame();
+        }
+
+        function loadGame() {
+            const select = document.getElementById("gameSelect");
+            const game = ARCADE_ROSTER[select.value];
+            select.blur();
+
+            document.getElementById("platformBadge").textContent = game.platform;
+
+            document.getElementById("p1ControlsList").innerHTML = game.p1Controls.map(c =>
+                `<div class="key-row"><span>${c.action}</span><span class="key-badge">${c.key}</span></div>`
+            ).join("");
+
+            document.getElementById("p2ControlsList").innerHTML = game.p2Controls.map(c =>
+                `<div class="key-row"><span>${c.action}</span><span class="key-badge-p2">${c.key}</span></div>`
+            ).join("");
+
+            document.getElementById("gameHowTo").innerHTML = game.howTo;
+            document.getElementById("arcadeFrame").src = game.url;
+        }
+
+        function reloadGame() {
+            const frame = document.getElementById("arcadeFrame");
+            const currentUrl = frame.src;
+            frame.src = "";
+            setTimeout(() => {
+                frame.src = currentUrl;
+            }, 100);
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
