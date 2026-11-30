@@ -262,6 +262,20 @@
             background-color: var(--gg-blue-dark);
         }
 
+        .genie-howto {
+            background-color: rgba(4, 10, 46, 0.85);
+            border-left: 4px solid var(--gg-gold);
+            border-radius: 6px;
+            padding: 11px 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .genie-howto strong {
+            color: var(--gg-gold);
+        }
+
         .codebook-item {
             background-color: rgba(12, 31, 140, 0.75);
             border: 1px solid #2563eb;
@@ -270,6 +284,10 @@
             margin-bottom: 10px;
             cursor: pointer;
             transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .codebook-item:last-child {
+            margin-bottom: 0;
         }
 
         .codebook-item:hover {
@@ -498,12 +516,17 @@
     <main id="genieView" class="workspace hidden">
         <div class="lab-grid">
 
-            <!-- Left Sidebar: Codebook + Game Controls -->
+            <!-- Left Sidebar: Codebook + How to Use + Game Controls -->
             <aside class="sidebar">
                 <div class="card genie-card">
                     <h2>Official Codebook</h2>
                     <div class="codebook-hint">Type a code on the blue screen, or click any code below to auto-fill it:</div>
                     <div id="genieCodebookList"></div>
+                </div>
+
+                <div class="card genie-card">
+                    <h2>How to Use Your Code</h2>
+                    <div id="genieHowTo" class="genie-howto"></div>
                 </div>
 
                 <div class="card genie-card">
@@ -646,7 +669,7 @@
                     { action: "Jump", key: "L-Ctrl" },
                     { action: "Shoot", key: "L-Alt" },
                     { action: "Start / Pause", key: "1" },
-                    { action: "Reset Menu", key: "F3" }
+                    { action: "Select", key: "5" }
                 ],
                 howTo: "<strong>How to Enter:</strong> Select Contra from the multicart menu. Enter the sequence quickly while the title screen is sliding in, before the demo begins.",
                 cheats: [
@@ -667,22 +690,25 @@
                 id: "smb3",
                 name: "Super Mario Bros. 3 (NES)",
                 normalUrl: "https://archive.org/embed/super-mario-bros.-3-usa_202401",
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Once you are on the World Map, pick a level (press <strong>L-Alt</strong> on Stage 1-1) — the debug suit-swapper only works once you are inside a level!",
                 controls: [
                     { action: "Move / Duck", key: "Arrow Keys" },
-                    { action: "Jump", key: "L-Ctrl" },
-                    { action: "Run / Fireball", key: "L-Alt" },
+                    { action: "Run / Fireball / Item Box", key: "L-Ctrl" },
+                    { action: "Jump / Enter Level", key: "L-Alt" },
                     { action: "Start / Pause", key: "1" },
-                    { action: "Swap Power-Up (Debug)", key: "5" }
+                    { action: "Swap Power-Up (In Level)", key: "5" }
                 ],
                 codes: [
                     {
                         code: "KKKZSPIU",
-                        effect: "Debug Mode & All Power-Ups (Infinite Time, All P-Wings, press 5 to cycle suits)",
+                        effect: "Debug Mode & All Power-Ups (Infinite Time, All P-Wings, Suit Switcher)",
+                        howTo: "<strong>Using KKKZSPIU:</strong><br>1. Press <strong>1</strong> to start.<br>2. On the World Map, press <strong>L-Ctrl</strong> to open an inventory packed with P-Wings, or walk to Stage 1-1 and press <strong>L-Alt</strong> to enter.<br>3. Once <strong>inside a level</strong>, tap <strong>5</strong> anytime to cycle Mario through Fire, Raccoon, Frog, Tanooki, and Hammer suits!",
                         url: "https://archive.org/embed/super-mario-bros.-3-debug-menu-smb-3-prg-0-hack_202504"
                     },
                     {
                         code: "SLXPLOVS",
                         effect: "Infinite Lives + Developer Debug Menu",
+                        howTo: "<strong>Using SLXPLOVS:</strong><br>1. Press <strong>1</strong> to start and enter any level from the World Map (press <strong>L-Alt</strong> on a stage).<br>2. Inside the level, tap <strong>5</strong> to switch Mario's power-ups on the fly.<br>3. Your lives will not drop when you take damage or fall.",
                         url: "https://archive.org/embed/smb-3-bad-coins-debug-menu_202507"
                     }
                 ]
@@ -691,21 +717,24 @@
                 id: "sonic1",
                 name: "Sonic the Hedgehog (Sega Genesis)",
                 normalUrl: null,
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Press <strong>1</strong> on the title screen to jump into Green Hill Zone with the hack active.",
                 controls: [
                     { action: "Move / Roll", key: "Arrow Keys" },
                     { action: "Jump", key: "L-Ctrl" },
-                    { action: "Start / Pause", key: "1" },
-                    { action: "Reset Game", key: "F3" }
+                    { action: "Action / Alternate Jump", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" }
                 ],
                 codes: [
                     {
                         code: "ATBT-AA3R",
                         effect: "Unlimited Lives",
+                        howTo: "<strong>Using ATBT-AA3R:</strong><br>Press <strong>1</strong> on the title screen to start. Play normally — your life counter in the bottom-left will never run out.",
                         url: "https://archive.org/embed/Sonic_Hack_1_Unlimited_Lives"
                     },
                     {
                         code: "SCRA-BJX0",
                         effect: "Super Sonic Mode (Invincibility + Super Speed in Sonic 1)",
+                        howTo: "<strong>Using SCRA-BJX0:</strong><br>Press <strong>1</strong> to start Green Hill Zone. Collect 50 rings and jump to transform into invincible, golden Super Sonic inside Sonic 1.",
                         url: "https://archive.org/embed/supersonic_bin"
                     }
                 ]
@@ -714,31 +743,36 @@
                 id: "sonic2_gg",
                 name: "Sonic the Hedgehog 2 (Sega Genesis)",
                 normalUrl: "https://archive.org/embed/Sonic_the_Hedgehog_2_JUE_",
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Press <strong>1</strong> on the title screen — the modified physics, characters, or 8-bit graphics load automatically.",
                 controls: [
                     { action: "Move / Crouch", key: "Arrow Keys" },
                     { action: "Jump / Special", key: "L-Ctrl" },
-                    { action: "Start / Pause", key: "1" },
-                    { action: "Reset Game", key: "F3" }
+                    { action: "Action / Alternate Jump", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" }
                 ],
                 codes: [
                     {
                         code: "ABVA-AA6G",
                         effect: "Hyper Speed Physics Hack",
+                        howTo: "<strong>Using ABVA-AA6G:</strong><br>Press <strong>1</strong> on the title screen to launch Emerald Hill Zone. Hold <strong>Right Arrow</strong> to feel the altered speed and physics immediately.",
                         url: "https://archive.org/embed/Sonic_The_Hedgehog_2_fastess"
                     },
                     {
                         code: "RFJA-A6Z4",
                         effect: "Character Swap: Play as Mighty & Ray (Spike Immunity + Glide)",
+                        howTo: "<strong>Using RFJA-A6Z4:</strong><br>Press <strong>1</strong> on the title screen. You will spawn as Mighty &amp; Ray instead of Sonic &amp; Tails with custom spike immunity and gliding abilities.",
                         url: "https://archive.org/embed/mighty-and-ray-in-sonic-2"
                     },
                     {
                         code: "CVTA-AA8W",
                         effect: "Character Swap: Play as Amy Rose (Hammer Attacks)",
+                        howTo: "<strong>Using CVTA-AA8W:</strong><br>Press <strong>1</strong> on the title screen. You will spawn as Amy Rose with her custom hammer jump and smash attacks.",
                         url: "https://archive.org/embed/sonic-2-pink-edition-rev-2.2"
                     },
                     {
                         code: "DNLA-AA2T",
                         effect: "8-Bit Graphics Filter (Hybridization Mode)",
+                        howTo: "<strong>Using DNLA-AA2T:</strong><br>Press <strong>1</strong> on the title screen. The entire 16-bit game runs with downgraded 8-bit sprites and colors.",
                         url: "https://archive.org/embed/sonic-2-the-hybridization-project"
                     }
                 ]
@@ -747,17 +781,19 @@
                 id: "smw",
                 name: "Super Mario World (SNES)",
                 normalUrl: "https://archive.org/embed/super-mario-world-usa_202406",
+                defaultHowTo: "Click the code above and hit <strong>Start Game</strong>. Press <strong>1</strong> to start a file and enter the first stage to see the extreme overhaul.",
                 controls: [
                     { action: "Move / Duck", key: "Arrow Keys" },
-                    { action: "Jump", key: "L-Ctrl" },
-                    { action: "Run / Grab", key: "L-Alt" },
-                    { action: "Spin Jump", key: "Spacebar" },
-                    { action: "Start / Pause", key: "1" }
+                    { action: "Run / Grab", key: "L-Ctrl" },
+                    { action: "Jump / Enter Level", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Drop Reserve Item", key: "5" }
                 ],
                 codes: [
                     {
                         code: "DD2A-6F07",
                         effect: "Brutal Mario (Extreme Difficulty & Custom Chaos Overhaul)",
+                        howTo: "<strong>Using DD2A-6F07:</strong><br>Press <strong>1</strong> to start a save file, then press <strong>L-Alt</strong> on the first stage on the map to jump into the custom chaos levels.",
                         url: "https://archive.org/embed/brutal-mario-super-mario-world-modification-demo-7-en"
                     }
                 ]
@@ -852,6 +888,8 @@
             returnToGenieScreen();
 
             document.getElementById("genieGamePrompt").textContent = "ENTER CODE FOR " + game.name.toUpperCase();
+            document.getElementById("genieHowTo").innerHTML = game.defaultHowTo;
+
             const normalBtn = document.getElementById("genieNormalBtn");
             if (game.normalUrl) {
                 normalBtn.classList.remove("hidden");
@@ -876,9 +914,17 @@
         }
 
         function fillGenieCode(code) {
+            const select = document.getElementById("genieGameSelect");
+            const game = GENIE_GAMES[select.value];
+            const match = game.codes.find(c => c.code.toUpperCase() === code.toUpperCase());
+
             const input = document.getElementById("genieCodeInput");
             input.value = code;
             document.getElementById("genieErrorMsg").textContent = "";
+
+            if (match && match.howTo) {
+                document.getElementById("genieHowTo").innerHTML = match.howTo;
+            }
             input.focus();
         }
 
@@ -900,6 +946,9 @@
             }
 
             errorDiv.textContent = "";
+            if (match.howTo) {
+                document.getElementById("genieHowTo").innerHTML = match.howTo;
+            }
             showGenieEmulator(match.url, "ACTIVE CODE: " + match.code);
         }
 
@@ -907,6 +956,7 @@
             const select = document.getElementById("genieGameSelect");
             const game = GENIE_GAMES[select.value];
             if (game.normalUrl) {
+                document.getElementById("genieHowTo").innerHTML = "<strong>Normal Mode:</strong> No Game Genie codes are active. Play the original retail cartridge to compare!";
                 showGenieEmulator(game.normalUrl, "NORMAL MODE (NO CODE ACTIVE)");
             }
         }
@@ -930,11 +980,14 @@
             document.getElementById("genieScreen").classList.remove("hidden");
             document.getElementById("genieCodeInput").value = "";
             document.getElementById("genieErrorMsg").textContent = "";
+
+            const select = document.getElementById("genieGameSelect");
+            if (GENIE_GAMES[select.value]) {
+                document.getElementById("genieHowTo").innerHTML = GENIE_GAMES[select.value].defaultHowTo;
+            }
         }
 
         window.onload = init;
     </script>
 </body>
 </html>
-
-```
