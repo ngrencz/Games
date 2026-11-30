@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 106 Tech Talk: Cheat Codes &amp; Game Genie Lab</title>
+    <style>
+        :root {
+            --bg-dark: #14161f;
+            --panel-bg: #1e2230;
+            --panel-border: #32384d;
+            --accent: #f59e0b;
+            --accent-shadow: #92400e;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+
+            /* Game Genie Theme Colors */
+            --gg-blue: #0c1f8c;
+            --gg-blue-dark: #071254;
+            --gg-gold: #ffd700;
+            --gg-cyan: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ================= TOP DASHBOARD ================= */
+        .top-dashboard {
+            width: 100%;
+            background-color: #0d0f17;
+            border-bottom: 3px solid var(--panel-border);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .dash-title {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dash-title h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .dash-title span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .mode-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mode-control label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .mode-select {
+            padding: 9px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background-color: var(--panel-bg);
+            color: #ffffff;
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .mode-select:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        /* ================= SHARED WORKSPACE ================= */
+        .workspace {
+            width: 100%;
+            max-width: 1120px;
+            padding: 24px 20px 40px 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .lab-grid {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .sidebar {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .card h2 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            border-bottom: 2px solid var(--panel-border);
+            padding-bottom: 8px;
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .key-badge {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--accent);
+            color: #111827;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-weight: 800;
+            box-shadow: 0 3px 0 var(--accent-shadow);
+        }
+
+        .howto-box {
+            background-color: #111827;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .howto-box strong {
+            color: #38bdf8;
+        }
+
+        .cheat-box {
+            background-color: #121521;
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .cheat-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .cheat-title {
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .cheat-keys {
+            font-family: 'Courier New', Courier, monospace;
+            color: #fcd34d;
+            font-weight: 700;
+            display: block;
+            margin: 3px 0;
+            font-size: 14px;
+        }
+
+        .cheat-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 3px;
+        }
+
+        .stage-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 648px;
+        }
+
+        .game-select {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            background-color: var(--panel-bg);
+            color: #ffffff;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .game-select:focus {
+            outline: none;
+            border-color: #ffffff;
+        }
+
+        .screen-frame {
+            width: 648px;
+            height: 488px;
+            border: 4px solid var(--panel-border);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+        }
+
+        /* ================= GAME GENIE THEME ================= */
+        .genie-card {
+            background-color: var(--gg-blue-dark);
+            border: 2px solid var(--gg-cyan);
+        }
+
+        .genie-card h2 {
+            color: var(--gg-gold);
+            border-bottom-color: #1e3a8a;
+        }
+
+        .genie-select {
+            border-color: var(--gg-gold);
+            background-color: var(--gg-blue-dark);
+        }
+
+        .genie-howto {
+            background-color: rgba(4, 10, 46, 0.85);
+            border-left: 4px solid var(--gg-gold);
+            border-radius: 6px;
+            padding: 11px 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .genie-howto strong {
+            color: var(--gg-gold);
+        }
+
+        .codebook-item {
+            background-color: rgba(12, 31, 140, 0.75);
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .codebook-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .codebook-item:hover {
+            border-color: var(--gg-gold);
+            background-color: #1530b8;
+        }
+
+        .codebook-code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--gg-gold);
+            letter-spacing: 1.5px;
+        }
+
+        .codebook-effect {
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-top: 3px;
+        }
+
+        .codebook-hint {
+            font-size: 11.5px;
+            color: var(--gg-cyan);
+            margin-bottom: 10px;
+        }
+
+        /* Classic Blue Game Genie CRT Screen */
+        .genie-screen {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1432b8 0%, var(--gg-blue) 65%, var(--gg-blue-dark) 100%);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .gg-logo {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--gg-gold);
+            text-shadow: 4px 4px 0 #000000;
+            margin: 0 0 6px 0;
+        }
+
+        .gg-sub {
+            font-size: 14px;
+            color: #bfdbfe;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 28px 0;
+        }
+
+        .gg-prompt {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .gg-input {
+            width: 280px;
+            padding: 12px 16px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: #000000;
+            color: var(--gg-gold);
+            border: 3px solid var(--gg-gold);
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .gg-input:focus {
+            outline: none;
+            box-shadow: 0 0 12px var(--gg-gold);
+        }
+
+        .gg-error {
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fca5a5;
+            margin-bottom: 14px;
+        }
+
+        .gg-btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .gg-btn {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: 900;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gg-btn-start {
+            background-color: var(--gg-gold);
+            color: #000000;
+            box-shadow: 0 4px 0 #a16207;
+        }
+
+        .gg-btn-start:hover {
+            background-color: #fde047;
+        }
+
+        .gg-btn-normal {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: 2px solid var(--gg-cyan);
+        }
+
+        .gg-btn-normal:hover {
+            background-color: #2563eb;
+        }
+
+        .gg-active-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--gg-blue-dark);
+            border: 2px solid var(--gg-gold);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .gg-active-status {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gg-gold);
+        }
+
+        .gg-back-btn {
+            background-color: var(--gg-cyan);
+            color: #000000;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .gg-back-btn:hover {
+            background-color: #7dd3fc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP DASHBOARD ================= -->
+    <header class="top-dashboard">
+        <div class="dash-title">
+            <h1>Cheat Codes &amp; Game Genie Lab</h1>
+            <span>Room 106 Tech Talk — Developer Backdoors vs. Hardware Memory Hacking</span>
+        </div>
+        <div class="mode-control">
+            <label for="modeSelector">Lab Mode:</label>
+            <select id="modeSelector" class="mode-select" onchange="switchMode()">
+                <option value="builtin">1. Built-In Cheat Codes (Previously Played)</option>
+                <option value="genie">2. Game Genie Simulator (1991 Hardware)</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- ================= MODE 1: BUILT-IN CHEAT CODES ================= -->
+    <main id="builtinView" class="workspace">
+        <div class="lab-grid">
+
+            <!-- Left Sidebar: Action Controls + Keyboard Cheat Codes -->
+            <aside class="sidebar">
+                <div class="card">
+                    <h2>Controls (<span id="builtinConsoleLabel">NES</span>)</h2>
+                    <div id="builtinControlsList"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Known Cheat Codes</h2>
+                    <div id="builtinHowTo" class="howto-box"></div>
+                    <div id="builtinCheatsList"></div>
+                </div>
+            </aside>
+
+            <!-- Right Stage: Game Picker + Emulator -->
+            <section class="stage-column">
+                <select id="builtinGameSelect" class="game-select" onchange="loadBuiltinGame()"></select>
+
+                <div class="screen-frame">
+                    <iframe
+                        id="builtinFrame"
+                        src=""
+                        width="640"
+                        height="480"
+                        frameborder="0"
+                        webkitallowfullscreen="true"
+                        mozallowfullscreen="true"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ================= MODE 2: GAME GENIE SIMULATOR ================= -->
+    <main id="genieView" class="workspace hidden">
+        <div class="lab-grid">
+
+            <!-- Left Sidebar: Codebook + How to Use + Game Controls -->
+            <aside class="sidebar">
+                <div class="card genie-card">
+                    <h2>Official Codebook</h2>
+                    <div class="codebook-hint">Type a code on the blue screen, or click any code below to auto-fill it:</div>
+                    <div id="genieCodebookList"></div>
+                </div>
+
+                <div class="card genie-card">
+                    <h2>How to Use Your Code</h2>
+                    <div id="genieHowTo" class="genie-howto"></div>
+                </div>
+
+                <div class="card genie-card">
+                    <h2>Game Controls</h2>
+                    <div id="genieControlsList"></div>
+                </div>
+            </aside>
+
+            <!-- Right Stage: Game Picker + Blue Screen OR Active Emulator -->
+            <section class="stage-column">
+                <select id="genieGameSelect" class="game-select genie-select" onchange="selectGenieGame()"></select>
+
+                <!-- Active Code Bar (only shown while playing) -->
+                <div id="genieActiveBar" class="gg-active-bar hidden">
+                    <span id="genieActiveStatus" class="gg-active-status">CODE ACTIVE</span>
+                    <button class="gg-back-btn" onclick="returnToGenieScreen()">&#8592; Change Code</button>
+                </div>
+
+                <div class="screen-frame" style="border-color: var(--gg-cyan);">
+                    <!-- Simulated Game Genie Blue Screen -->
+                    <div id="genieScreen" class="genie-screen">
+                        <h2 class="gg-logo">GAME GENIE</h2>
+                        <p class="gg-sub">Video Game Enhancer (1991)</p>
+
+                        <div class="gg-prompt" id="genieGamePrompt">ENTER CODE FOR SUPER MARIO BROS. 3</div>
+                        <input
+                            type="text"
+                            id="genieCodeInput"
+                            class="gg-input"
+                            placeholder="ENTER CODE"
+                            maxlength="10"
+                            autocomplete="off"
+                            onkeydown="if(event.key === 'Enter') launchGenieGame();"
+                        />
+                        <div id="genieErrorMsg" class="gg-error"></div>
+
+                        <div class="gg-btn-row">
+                            <button class="gg-btn gg-btn-start" onclick="launchGenieGame()">Start Game</button>
+                            <button id="genieNormalBtn" class="gg-btn gg-btn-normal" onclick="launchNormalGenieGame()">Play Normal (No Code)</button>
+                        </div>
+                    </div>
+
+                    <!-- Hacked ROM Emulator (hidden until Start is pressed) -->
+                    <iframe
+                        id="genieFrame"
+                        class="hidden"
+                        src=""
+                        width="640"
+                        height="480"
+                        frameborder="0"
+                        webkitallowfullscreen="true"
+                        mozallowfullscreen="true"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        /* =====================================================================
+           DATA: MODE 1 — BUILT-IN CHEAT CODES (Standard MAME Keys Only)
+        ===================================================================== */
+        const BUILTIN_GAMES = [
+            {
+                id: "punchout",
+                name: "Mike Tyson's Punch-Out!! (NES)",
+                console: "NES",
+                url: "https://archive.org/embed/mike-tysons-punch-out-usa-rev-a",
+                controls: [
+                    { action: "Dodge / Duck", key: "Arrow Keys" },
+                    { action: "Right Punch / Place Number", key: "L-Ctrl" },
+                    { action: "Left Punch / Backspace", key: "L-Alt" },
+                    { action: "Start / Star Punch", key: "1" },
+                    { action: "Select Menu Option", key: "5" }
+                ],
+                howTo: "<strong>How to Enter Passwords:</strong> Press <strong>1</strong> on the title screen, then press <strong>5</strong> to highlight <strong>CONTINUE</strong> and press <strong>1</strong>. Use <strong>Left / Right Arrows</strong> to change the digit, press <strong>L-Ctrl</strong> to place it and move to the next box, and press <strong>1</strong> when all 10 digits are entered.",
+                cheats: [
+                    {
+                        title: "Jump Straight to Mike Tyson",
+                        keys: "007 373 5963",
+                        note: "Skips every circuit and puts you directly in the championship bout."
+                    },
+                    {
+                        title: "Major Circuit (Don Flamenco)",
+                        keys: "005 737 5423",
+                        note: "Starts you at the beginning of the Major Circuit."
+                    },
+                    {
+                        title: "World Circuit (Piston Honda 2)",
+                        keys: "777 807 3454",
+                        note: "Starts you at the beginning of the World Circuit."
+                    },
+                    {
+                        title: "Super Macho Man (99W - 0L)",
+                        keys: "940 861 8538",
+                        note: "Jumps to the final World Circuit boss with a 99-0 record."
+                    },
+                    {
+                        title: "Secret Busy Signal Easter Egg",
+                        keys: "800 422 2602",
+                        note: "Nintendo's old 1-800 customer service number — triggers a hidden phone busy signal!"
+                    }
+                ]
+            },
+            {
+                id: "metroid",
+                name: "Metroid (NES)",
+                console: "NES",
+                url: "https://archive.org/embed/metroid_20240911_1811",
+                controls: [
+                    { action: "Move / Aim Up", key: "Arrow Keys" },
+                    { action: "Jump / Place Letter", key: "L-Ctrl" },
+                    { action: "Shoot / Backspace", key: "L-Alt" },
+                    { action: "Start / Confirm Code", key: "1" },
+                    { action: "Move to CONTINUE / Missiles", key: "5" }
+                ],
+                howTo: "<strong>How to Enter Passwords:</strong> Press <strong>1</strong> on the title screen. <em>Arrow keys won't work here!</em> Press <strong>5</strong> to move the cursor down to <strong>CONTINUE</strong>, then press <strong>1</strong>. Use <strong>Arrow Keys</strong> to highlight a letter, press <strong>L-Ctrl</strong> to place it, <strong>L-Alt</strong> to erase, and <strong>1</strong> when done.",
+                cheats: [
+                    {
+                        title: "Developer God Mode (Invincible)",
+                        keys: "Top: NARPAS SWORD0 | Bottom: 000000 000000",
+                        note: "Infinite health, infinite missiles, Ice Beam, and all power-ups. (The 0 after SWORD and the entire bottom row are zeroes.)"
+                    },
+                    {
+                        title: "Suitless Samus + Late-Game Gear",
+                        keys: "Top: JUSTIN BAILEY | Bottom: ------ ------",
+                        note: "Spawns Samus without her Power Suit, equipped with Screw Attack, Varia, Wave Beam, and 255 missiles."
+                    }
+                ]
+            },
+            {
+                id: "dkc",
+                name: "Donkey Kong Country (SNES)",
+                console: "SNES",
+                url: "https://archive.org/embed/donkey-kong-country-usa",
+                controls: [
+                    { action: "Move / Aim Barrel", key: "Arrow Keys" },
+                    { action: "Jump / Confirm", key: "L-Ctrl" },
+                    { action: "Dismount / Back", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Swap Kongs (In Level)", key: "5" }
+                ],
+                howTo: "<strong>How to Enter:</strong> Press <strong>1</strong> on the title screen to open the file select menu. Press <strong>Down Arrow</strong> to highlight <strong>ERASE GAME</strong> (do not press L-Ctrl on it!), enter the sequence below, and listen for a chime. Then move back up to a save file and press <strong>1</strong>.",
+                cheats: [
+                    {
+                        title: "50 Lives Code (Spells B-A-R-R-A-L)",
+                        keys: "L-Ctrl, L-Alt, R-Shoulder, R-Shoulder, L-Alt, L-Shoulder",
+                        note: "Because SNES games use L and R shoulder triggers, press TAB -> Input (this Machine) inside the emulator to verify or assign P1 Button L and P1 Button R if needed."
+                    }
+                ]
+            },
+            {
+                id: "contra",
+                name: "Contra — via 1200-in-1 (NES)",
+                console: "NES",
+                url: "https://archive.org/embed/1200-in-1-j-p-1_202309",
+                controls: [
+                    { action: "Move / Aim", key: "Arrow Keys" },
+                    { action: "Jump", key: "L-Ctrl" },
+                    { action: "Shoot", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Select", key: "5" }
+                ],
+                howTo: "<strong>How to Enter:</strong> Select Contra from the multicart menu. Enter the sequence quickly while the title screen is sliding in, before the demo begins.",
+                cheats: [
+                    {
+                        title: "The Konami Code (30 Lives)",
+                        keys: "Up, Up, Down, Down, Left, Right, Left, Right, L-Alt, L-Ctrl, 1",
+                        note: "Note: Some bootleg menu versions already pre-load extra lives from the menu."
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           DATA: MODE 2 — GAME GENIE SIMULATOR (Standard MAME Keys Only)
+        ===================================================================== */
+        const GENIE_GAMES = [
+            {
+                id: "smb3",
+                name: "Super Mario Bros. 3 (NES)",
+                normalUrl: "https://archive.org/embed/super-mario-bros.-3-usa_202401",
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Once you are on the World Map, pick a level (press <strong>L-Ctrl</strong> on Stage 1-1) — the debug suit-swapper only works once you are inside a level!",
+                controls: [
+                    { action: "Move / Duck", key: "Arrow Keys" },
+                    { action: "Jump / Enter Level", key: "L-Ctrl" },
+                    { action: "Run / Fireball / Item Box", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Swap Power-Up (In Level)", key: "5" }
+                ],
+                codes: [
+                    {
+                        code: "KKKZSPIU",
+                        effect: "Debug Mode & All Power-Ups (Infinite Time, All P-Wings, Suit Switcher)",
+                        howTo: "<strong>Using KKKZSPIU:</strong><br>1. Press <strong>1</strong> to start.<br>2. On the World Map, press <strong>L-Alt</strong> to open an inventory packed with P-Wings, or walk to Stage 1-1 and press <strong>L-Ctrl</strong> to enter.<br>3. Once <strong>inside a level</strong>, tap <strong>5</strong> anytime to cycle Mario through Fire, Raccoon, Frog, Tanooki, and Hammer suits!",
+                        url: "https://archive.org/embed/super-mario-bros.-3-debug-menu-smb-3-prg-0-hack_202504"
+                    },
+                    {
+                        code: "SLXPLOVS",
+                        effect: "Infinite Lives + Developer Debug Menu",
+                        howTo: "<strong>Using SLXPLOVS:</strong><br>1. Press <strong>1</strong> to start and enter any level from the World Map (press <strong>L-Ctrl</strong> on a stage).<br>2. Inside the level, tap <strong>5</strong> to switch Mario's power-ups on the fly.<br>3. Your lives will not drop when you take damage or fall.",
+                        url: "https://archive.org/embed/smb-3-bad-coins-debug-menu_202507"
+                    }
+                ]
+            },
+            {
+                id: "sonic1",
+                name: "Sonic the Hedgehog (Sega Genesis)",
+                normalUrl: null,
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Press <strong>1</strong> on the title screen to jump into Green Hill Zone with the hack active.",
+                controls: [
+                    { action: "Move / Roll", key: "Arrow Keys" },
+                    { action: "Jump", key: "L-Ctrl" },
+                    { action: "Action / Alternate Jump", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" }
+                ],
+                codes: [
+                    {
+                        code: "ATBT-AA3R",
+                        effect: "Unlimited Lives",
+                        howTo: "<strong>Using ATBT-AA3R:</strong><br>Press <strong>1</strong> on the title screen to start. Play normally — your life counter in the bottom-left will never run out.",
+                        url: "https://archive.org/embed/Sonic_Hack_1_Unlimited_Lives"
+                    },
+                    {
+                        code: "SCRA-BJX0",
+                        effect: "Super Sonic Mode (Invincibility + Super Speed in Sonic 1)",
+                        howTo: "<strong>Using SCRA-BJX0:</strong><br>1. Wait for Sonic to appear on the <strong>Title Screen</strong>, then press <strong>L-Ctrl</strong> 6 times.<br>2. Press <strong>1</strong> to start Green Hill Zone.<br>3. Collect 50 rings, then <strong>double-jump</strong> (tap Jump again in mid-air) to transform!",
+                        url: "https://archive.org/embed/supersonic_bin"
+                    }
+                ]
+            },
+            {
+                id: "sonic2_gg",
+                name: "Sonic the Hedgehog 2 (Sega Genesis)",
+                normalUrl: "https://archive.org/embed/Sonic_the_Hedgehog_2_JUE_",
+                defaultHowTo: "Click a code above and hit <strong>Start Game</strong>. Press <strong>1</strong> on the title screen — the modified physics, characters, or 8-bit graphics load automatically.",
+                controls: [
+                    { action: "Move / Crouch", key: "Arrow Keys" },
+                    { action: "Jump / Special", key: "L-Ctrl" },
+                    { action: "Action / Alternate Jump", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" }
+                ],
+                codes: [
+                    {
+                        code: "ABVA-AA6G",
+                        effect: "Hyper Speed Physics Hack",
+                        howTo: "<strong>Using ABVA-AA6G:</strong><br>Press <strong>1</strong> on the title screen to launch Emerald Hill Zone. Hold <strong>Right Arrow</strong> to feel the altered speed and physics immediately.",
+                        url: "https://archive.org/embed/Sonic_The_Hedgehog_2_fastess"
+                    },
+                    {
+                        code: "RFJA-A6Z4",
+                        effect: "Character Swap: Play as Mighty & Ray (Spike Immunity + Glide)",
+                        howTo: "<strong>Using RFJA-A6Z4:</strong><br>Press <strong>1</strong> on the title screen. You will spawn as Mighty &amp; Ray instead of Sonic &amp; Tails with custom spike immunity and gliding abilities.",
+                        url: "https://archive.org/embed/mighty-and-ray-in-sonic-2"
+                    },
+                    {
+                        code: "CVTA-AA8W",
+                        effect: "Character Swap: Play as Amy Rose (Hammer Attacks)",
+                        howTo: "<strong>Using CVTA-AA8W:</strong><br>Press <strong>1</strong> on the title screen. You will spawn as Amy Rose with her custom hammer jump and smash attacks.",
+                        url: "https://archive.org/embed/sonic-2-pink-edition-rev-2.2"
+                    },
+                    {
+                        code: "DNLA-AA2T",
+                        effect: "8-Bit Graphics Filter (Hybridization Mode)",
+                        howTo: "<strong>Using DNLA-AA2T:</strong><br>Press <strong>1</strong> on the title screen. The entire 16-bit game runs with downgraded 8-bit sprites and colors.",
+                        url: "https://archive.org/embed/sonic-2-the-hybridization-project"
+                    }
+                ]
+            },
+            {
+                id: "smw",
+                name: "Super Mario World (SNES)",
+                normalUrl: "https://archive.org/embed/super-mario-world-usa_202406",
+                defaultHowTo: "Click the code above and hit <strong>Start Game</strong>. Press <strong>1</strong> to start a file and enter the first stage to see the extreme overhaul.",
+                controls: [
+                    { action: "Move / Duck", key: "Arrow Keys" },
+                    { action: "Jump / Enter Level", key: "L-Ctrl" },
+                    { action: "Run / Grab", key: "L-Alt" },
+                    { action: "Start / Pause", key: "1" },
+                    { action: "Drop Reserve Item", key: "5" }
+                ],
+                codes: [
+                    {
+                        code: "DD2A-6F07",
+                        effect: "Brutal Mario (Extreme Difficulty & Custom Chaos Overhaul)",
+                        howTo: "<strong>Using DD2A-6F07:</strong><br>Press <strong>1</strong> to start a save file, then press <strong>L-Ctrl</strong> on the first stage on the map to jump into the custom chaos levels.",
+                        url: "https://archive.org/embed/brutal-mario-super-mario-world-modification-demo-7-en"
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           INITIALIZATION & MODE SWITCHING
+        ===================================================================== */
+        function init() {
+            const builtinSelect = document.getElementById("builtinGameSelect");
+            BUILTIN_GAMES.forEach((game, index) => {
+                const opt = document.createElement("option");
+                opt.value = index;
+                opt.textContent = game.name;
+                builtinSelect.appendChild(opt);
+            });
+
+            const genieSelect = document.getElementById("genieGameSelect");
+            GENIE_GAMES.forEach((game, index) => {
+                const opt = document.createElement("option");
+                opt.value = index;
+                opt.textContent = game.name;
+                genieSelect.appendChild(opt);
+            });
+
+            loadBuiltinGame();
+            selectGenieGame();
+        }
+
+        function switchMode() {
+            const mode = document.getElementById("modeSelector").value;
+            const builtinView = document.getElementById("builtinView");
+            const genieView = document.getElementById("genieView");
+
+            document.getElementById("modeSelector").blur();
+
+            if (mode === "genie") {
+                builtinView.classList.add("hidden");
+                genieView.classList.remove("hidden");
+                document.getElementById("builtinFrame").src = "";
+            } else {
+                genieView.classList.add("hidden");
+                builtinView.classList.remove("hidden");
+                document.getElementById("genieFrame").src = "";
+                returnToGenieScreen();
+                loadBuiltinGame();
+            }
+        }
+
+        /* =====================================================================
+           MODE 1 FUNCTIONS: BUILT-IN CHEAT CODES
+        ===================================================================== */
+        function loadBuiltinGame() {
+            const select = document.getElementById("builtinGameSelect");
+            const game = BUILTIN_GAMES[select.value];
+            select.blur();
+
+            document.getElementById("builtinConsoleLabel").textContent = game.console;
+
+            // Render Action Controls
+            const controlsDiv = document.getElementById("builtinControlsList");
+            controlsDiv.innerHTML = game.controls.map(c =>
+                `<div class="key-row"><span>${c.action}</span><span class="key-badge">${c.key}</span></div>`
+            ).join("");
+
+            // Render How-To Box
+            document.getElementById("builtinHowTo").innerHTML = game.howTo;
+
+            // Render Cheat Codes
+            const cheatsDiv = document.getElementById("builtinCheatsList");
+            cheatsDiv.innerHTML = game.cheats.map(ch =>
+                `<div class="cheat-box">
+                    <span class="cheat-title">${ch.title}</span>
+                    <span class="cheat-keys">${ch.keys}</span>
+                    <span class="cheat-note">${ch.note}</span>
+                </div>`
+            ).join("");
+
+            // Load Emulator
+            document.getElementById("builtinFrame").src = game.url;
+        }
+
+        /* =====================================================================
+           MODE 2 FUNCTIONS: GAME GENIE SIMULATOR
+        ===================================================================== */
+        function selectGenieGame() {
+            const select = document.getElementById("genieGameSelect");
+            const game = GENIE_GAMES[select.value];
+            select.blur();
+
+            returnToGenieScreen();
+
+            document.getElementById("genieGamePrompt").textContent = "ENTER CODE FOR " + game.name.toUpperCase();
+            document.getElementById("genieHowTo").innerHTML = game.defaultHowTo;
+
+            const normalBtn = document.getElementById("genieNormalBtn");
+            if (game.normalUrl) {
+                normalBtn.classList.remove("hidden");
+            } else {
+                normalBtn.classList.add("hidden");
+            }
+
+            // Render Codebook
+            const codebookDiv = document.getElementById("genieCodebookList");
+            codebookDiv.innerHTML = game.codes.map(c =>
+                `<div class="codebook-item" onclick="fillGenieCode('${c.code}')">
+                    <div class="codebook-code">${c.code}</div>
+                    <div class="codebook-effect">${c.effect}</div>
+                </div>`
+            ).join("");
+
+            // Render Controls
+            const controlsDiv = document.getElementById("genieControlsList");
+            controlsDiv.innerHTML = game.controls.map(c =>
+                `<div class="key-row"><span>${c.action}</span><span class="key-badge">${c.key}</span></div>`
+            ).join("");
+        }
+
+        function fillGenieCode(code) {
+            const select = document.getElementById("genieGameSelect");
+            const game = GENIE_GAMES[select.value];
+            const match = game.codes.find(c => c.code.toUpperCase() === code.toUpperCase());
+
+            const input = document.getElementById("genieCodeInput");
+            input.value = code;
+            document.getElementById("genieErrorMsg").textContent = "";
+
+            if (match && match.howTo) {
+                document.getElementById("genieHowTo").innerHTML = match.howTo;
+            }
+            input.focus();
+        }
+
+        function launchGenieGame() {
+            const select = document.getElementById("genieGameSelect");
+            const game = GENIE_GAMES[select.value];
+            const inputVal = document.getElementById("genieCodeInput").value.trim().toUpperCase();
+            const errorDiv = document.getElementById("genieErrorMsg");
+
+            if (!inputVal) {
+                errorDiv.textContent = "TYPE A CODE FROM THE CODEBOOK FIRST!";
+                return;
+            }
+
+            const match = game.codes.find(c => c.code.toUpperCase() === inputVal);
+            if (!match) {
+                errorDiv.textContent = "INVALID CODE — CHECK THE CODEBOOK ON THE LEFT.";
+                return;
+            }
+
+            errorDiv.textContent = "";
+            if (match.howTo) {
+                document.getElementById("genieHowTo").innerHTML = match.howTo;
+            }
+            showGenieEmulator(match.url, "ACTIVE CODE: " + match.code);
+        }
+
+        function launchNormalGenieGame() {
+            const select = document.getElementById("genieGameSelect");
+            const game = GENIE_GAMES[select.value];
+            if (game.normalUrl) {
+                document.getElementById("genieHowTo").innerHTML = "<strong>Normal Mode:</strong> No Game Genie codes are active. Play the original retail cartridge to compare!";
+                showGenieEmulator(game.normalUrl, "NORMAL MODE (NO CODE ACTIVE)");
+            }
+        }
+
+        function showGenieEmulator(url, statusText) {
+            document.getElementById("genieScreen").classList.add("hidden");
+            document.getElementById("genieActiveBar").classList.remove("hidden");
+            document.getElementById("genieActiveStatus").textContent = statusText;
+
+            const frame = document.getElementById("genieFrame");
+            frame.classList.remove("hidden");
+            frame.src = url;
+        }
+
+        function returnToGenieScreen() {
+            const frame = document.getElementById("genieFrame");
+            frame.src = "";
+            frame.classList.add("hidden");
+
+            document.getElementById("genieActiveBar").classList.add("hidden");
+            document.getElementById("genieScreen").classList.remove("hidden");
+            document.getElementById("genieCodeInput").value = "";
+            document.getElementById("genieErrorMsg").textContent = "";
+
+            const select = document.getElementById("genieGameSelect");
+            if (GENIE_GAMES[select.value]) {
+                document.getElementById("genieHowTo").innerHTML = GENIE_GAMES[select.value].defaultHowTo;
+            }
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
