@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 106 Tech Talk: Sega Master System Hardware Lab</title>
+    <style>
+        :root {
+            --sms-bg-dark: #0e1117;
+            --sms-body-black: #181a20;
+            --sms-body-charcoal: #262932;
+            --sms-trim-silver: #9aa3b2;
+            --sms-grid-blue: #005bb5;
+            --sms-grid-bright: #1a8cff;
+            --sms-accent-red: #e6222c;
+            --sms-led-red: #ff2430;
+            --sms-text-light: #f1f5f9;
+            --sms-text-muted: #b6c0cf;
+        }
+
+        body {
+            background-color: var(--sms-bg-dark);
+            background-image:
+                linear-gradient(to right, rgba(0, 91, 181, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 91, 181, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--sms-text-light);
+            font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Master System Console Chassis */
+        .console-shell {
+            background: linear-gradient(180deg, #252832 0%, var(--sms-body-black) 55%, #121419 100%);
+            border: 2px solid #3c4252;
+            border-top: 6px solid var(--sms-grid-blue);
+            border-radius: 10px;
+            padding: 24px 28px 28px 28px;
+            max-width: 1080px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow:
+                0 16px 38px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Top Banner with Classic Grid Stripe */
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--sms-grid-blue) 0%, #003d7a 65%, var(--sms-body-charcoal) 100%);
+            border: 1px solid #2d6fb8;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .brand-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .power-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--sms-led-red);
+            box-shadow: 0 0 10px var(--sms-led-red), inset 0 0 3px #ffd6d9;
+            border: 1px solid #6e0006;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            color: #7cc4ff;
+            font-weight: 700;
+        }
+
+        .brand-sub {
+            margin: 3px 0 0 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #dbeafe;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        /* Console Front-Panel Badges */
+        .console-switches {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .switch-pill {
+            background-color: #14171f;
+            color: #f8fafc;
+            border: 1px solid #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            padding: 6px 12px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            user-select: none;
+        }
+
+        .switch-pill.pause-btn {
+            background-color: var(--sms-accent-red);
+            border-color: #ff6b72;
+            color: #ffffff;
+        }
+
+        /* Two-Column Lab Layout */
+        .lab-container {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* Left Panel: Master System Control Pad Guide */
+        .controls-panel {
+            background-color: #1e212a;
+            border: 1px solid #383e4f;
+            border-top: 4px solid var(--sms-accent-red);
+            border-radius: 8px;
+            padding: 18px;
+            width: 310px;
+            box-sizing: border-box;
+        }
+
+        .controls-panel h2 {
+            margin: 0 0 12px 0;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #7cc4ff;
+            border-bottom: 1px solid #343a4a;
+            padding-bottom: 6px;
+        }
+
+        .key-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--sms-text-light);
+        }
+
+        .key {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            color: #ffffff;
+            background-color: #323746;
+            border: 1px solid #525b73;
+        }
+
+        .key-btn1 {
+            background-color: var(--sms-accent-red);
+            border-color: #ff7a81;
+        }
+
+        .key-btn2 {
+            background-color: var(--sms-grid-blue);
+            border-color: #5cb3ff;
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--sms-text-muted);
+            background-color: #14171f;
+            border-left: 4px solid var(--sms-grid-bright);
+            padding: 10px 12px;
+            border-radius: 4px;
+            line-height: 1.45;
+        }
+
+        .note strong {
+            color: #ffffff;
+        }
+
+        /* Right Panel: Cartridge Bay + Monitor */
+        .emulator-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 640px;
+        }
+
+        .cartridge-slot {
+            width: 648px;
+            background-color: #1e212a;
+            border: 1px solid #383e4f;
+            padding: 11px 14px;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .slot-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: #7cc4ff;
+            margin-bottom: 6px;
+        }
+
+        .game-selector {
+            padding: 9px 10px;
+            font-size: 14.5px;
+            font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 700;
+            background-color: #0e1117;
+            color: #ffffff;
+            border: 2px solid var(--sms-grid-bright);
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .game-selector:focus {
+            outline: none;
+            border-color: var(--sms-accent-red);
+        }
+
+        .iframe-wrapper {
+            border: 6px solid #2b2f3b;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #000;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="console-shell">
+
+        <!-- Console Header -->
+        <div class="console-header">
+            <div class="brand-block">
+                <div class="power-led" title="System Power On"></div>
+                <div>
+                    <h1 class="brand-title">SEGA MASTER SYSTEM <span>LAB</span></h1>
+                    <p class="brand-sub">8-Bit Z80 CPU • VDP Graphics • Console Pause • Prototype &amp; Retail Builds</p>
+                </div>
+            </div>
+            <div class="console-switches">
+                <span class="switch-pill">POWER</span>
+                <span class="switch-pill">RESET</span>
+                <span class="switch-pill pause-btn">PAUSE</span>
+            </div>
+        </div>
+
+        <div class="lab-container">
+
+            <!-- Left Side: Master System Controller Guide -->
+            <div class="controls-panel">
+                <h2>Master System Pad</h2>
+                <div class="key-row"><span>Directional Pad</span> <span class="key">Arrows</span></div>
+                <div class="key-row"><span>Button 1</span> <span class="key key-btn1">Z / X</span></div>
+                <div class="key-row"><span>Button 2</span> <span class="key key-btn2">X / C</span></div>
+
+                <h2 style="margin-top: 20px;">Console &amp; Emulator</h2>
+                <div class="key-row"><span>Pause (On Console)</span> <span class="key">Enter / P</span></div>
+                <div class="key-row"><span>Reset / Menu</span> <span class="key">F3 / TAB</span></div>
+
+                <div class="note">
+                    <strong>Hardware Note:</strong> Unlike later controllers, the Master System pad only had <strong>Buttons 1 and 2</strong>—the <strong>Pause</strong> button was physically on the console deck itself. Click inside the screen first to focus controls.
+                </div>
+            </div>
+
+            <!-- Right Side: Cartridge Selector & Embed -->
+            <div class="emulator-container">
+                <div class="cartridge-slot">
+                    <label for="gameDropdown" class="slot-label">Insert Master System Cartridge</label>
+                    <select id="gameDropdown" class="game-selector" onchange="changeGame()">
+                        <option value="https://archive.org/embed/choplifter-proto">Choplifter! (Prototype Build) — Arcade Rescue Port</option>
+                        <option value="https://archive.org/embed/super-monaco-gpproto-1">Super Monaco GP (Prototype Build) — High-Speed Racing</option>
+                        <option value="https://archive.org/embed/segasms_American_Baseball_1989_Sega">American Baseball (1989) — Official Sports Release</option>
+                        <option value="https://archive.org/embed/princeofpersiausaeuropebeta">Prince of Persia (US/Europe Beta) — Cinematic Platformer</option>
+                    </select>
+                </div>
+
+                <div class="iframe-wrapper">
+                    <iframe
+                        id="emulatorFrame"
+                        src="https://archive.org/embed/choplifter-proto"
+                        width="640"
+                        height="480"
+                        frameborder="0"
+                        webkitallowfullscreen="true"
+                        mozallowfullscreen="true"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function changeGame() {
+            var dropdown = document.getElementById("gameDropdown");
+            var iframe = document.getElementById("emulatorFrame");
+
+            dropdown.blur();
+            iframe.src = dropdown.value;
+        }
+    </script>
+
+</body>
+</html>
