@@ -41,12 +41,28 @@
             width: 100%;
             background-color: var(--header-bg);
             border-bottom: 3px solid var(--panel-border);
-            padding: 18px 24px;
+            padding: 16px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 16px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-logo {
+            height: 64px;
+            width: auto;
+            border-radius: 8px;
+            border: 2px solid var(--accent-blue);
+            background-color: var(--panel-bg);
+            image-rendering: pixelated;
+            flex-shrink: 0;
         }
 
         .dash-title h1 {
@@ -212,21 +228,6 @@
             color: var(--card-accent, var(--accent-blue));
         }
 
-        .bonus-note {
-            margin-top: 14px;
-            background-color: #111827;
-            border-left: 4px solid var(--accent-amber);
-            border-radius: 6px;
-            padding: 11px 14px;
-            font-size: 13px;
-            line-height: 1.5;
-            color: #cbd5e1;
-        }
-
-        .bonus-note strong {
-            color: var(--accent-amber);
-        }
-
         footer {
             width: 100%;
             text-align: center;
@@ -242,9 +243,16 @@
 
     <!-- ================= TOP HEADER ================= -->
     <header class="top-dashboard">
-        <div class="dash-title">
-            <h1>Room 106 Tech Talk: Retro Arcade Hub</h1>
-            <span>Interactive Hardware &amp; Software Evolution Labs — Coin-Op Cabinets, Home Consoles &amp; Portables</span>
+        <div class="brand-group">
+            <img
+                src="Tech-Talk.jpg"
+                alt="Room 106 Tech Talk Logo"
+                class="header-logo"
+                onerror="this.style.display='none'">
+            <div class="dash-title">
+                <h1>Room 106 Tech Talk: Retro Arcade Hub</h1>
+                <span>Interactive Hardware &amp; Software Evolution Labs — Coin-Op Cabinets, Home Consoles &amp; Portables</span>
+            </div>
         </div>
 
         <nav class="filter-bar" aria-label="Filter Arcade Sections">
@@ -252,7 +260,6 @@
             <button class="filter-btn" onclick="filterSection('arcade', this)">Coin-Op Arcades</button>
             <button class="filter-btn" onclick="filterSection('consoles', this)">Home Consoles</button>
             <button class="filter-btn" onclick="filterSection('handheld-tools', this)">Handhelds &amp; Code Lab</button>
-            <button class="filter-btn" onclick="filterSection('pc-bonus', this)">Bonus: 90s PC CD-ROM</button>
         </nav>
     </header>
 
@@ -403,49 +410,6 @@
                         <span>&rarr;</span>
                     </div>
                 </a>
-            </div>
-        </section>
-
-        <!-- SECTION 4: BONUS 90s PC CD-ROM SHOWCASE -->
-        <section class="section-block" data-category="pc-bonus">
-            <div class="section-header">
-                <h2>4. Bonus: 1990s PC CD-ROM Revolution (650 MB Storage)</h2>
-                <span>How optical discs replaced 1.44 MB floppy disks with pre-rendered 3D &amp; FMV</span>
-            </div>
-            <div class="cards-grid">
-                <a class="arcade-card" href="https://archive.org/details/softwarelibrary_msdos?query=7th+guest" target="_blank" rel="noopener noreferrer" style="--card-accent: #fbbf24;">
-                    <div>
-                        <div class="card-top">
-                            <span class="era-tag">1993 • PC CD-ROM</span>
-                            <span class="hw-tag">Trilobyte • 2-CD FMV</span>
-                        </div>
-                        <h3>The 7th Guest (Archive.org)</h3>
-                        <p>One of the first major "killer apps" that convinced PC owners to buy a CD-ROM drive—blending SVGA pre-rendered 3D rooms with live-action video.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span>Browse Ad-Free on Archive.org</span>
-                        <span>&#8599;</span>
-                    </div>
-                </a>
-
-                <a class="arcade-card" href="https://archive.org/details/softwarelibrary?query=myst+1993" target="_blank" rel="noopener noreferrer" style="--card-accent: #38bdf8;">
-                    <div>
-                        <div class="card-top">
-                            <span class="era-tag">1993 • Mac / PC CD</span>
-                            <span class="hw-tag">Cyan • HyperCard &amp; QuickTime</span>
-                        </div>
-                        <h3>Myst (1993 Demos &amp; Docs)</h3>
-                        <p>The best-selling PC game of the 1990s—used 2,500+ pre-rendered 3D images and ambient CD audio on a single 650 MB disc.</p>
-                    </div>
-                    <div class="card-footer">
-                        <span>View 1993 Archive Records</span>
-                        <span>&#8599;</span>
-                    </div>
-                </a>
-            </div>
-
-            <div class="bonus-note">
-                <strong>Classroom Note on 90s CD-ROM Titles:</strong> Because <em>The 7th Guest</em> (1.2 GB across 2 CDs) and <em>Myst</em> are massive optical-disc games—and Cyan Worlds still actively sells <em>Myst</em> commercially—ad-free single-click browser streams of the full retail versions aren't available. The links above open <strong>Archive.org's</strong> ad-free software library results for playable demos and historical disc releases.
             </div>
         </section>
 
