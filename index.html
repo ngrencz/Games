@@ -1,1 +1,473 @@
-<html><</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 106 Tech Talk: History of Video Games Arcade Hub</title>
+    <style>
+        :root {
+            --bg-dark: #14161f;
+            --header-bg: #0d0f17;
+            --panel-bg: #1e2230;
+            --panel-hover: #252a3b;
+            --panel-border: #32384d;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-green: #9bbc0f;
+            --accent-purple: #c084fc;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ================= TOP HEADER ================= */
+        .top-dashboard {
+            width: 100%;
+            background-color: var(--header-bg);
+            border-bottom: 3px solid var(--panel-border);
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .dash-title h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .dash-title span {
+            display: block;
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ================= FILTER BAR ================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: var(--panel-bg);
+            color: var(--text-muted);
+            border: 2px solid var(--panel-border);
+            border-radius: 6px;
+            padding: 7px 13px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background-color: #111827;
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+        .workspace {
+            width: 100%;
+            max-width: 1280px;
+            padding: 26px 20px 48px 20px;
+        }
+
+        .section-block {
+            margin-bottom: 32px;
+        }
+
+        .section-block.hidden {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 2px solid var(--panel-border);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+        }
+
+        .section-header span {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        /* ================= ARCADE CARDS GRID ================= */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 18px;
+        }
+
+        .arcade-card {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--panel-border);
+            border-top: 4px solid var(--card-accent, var(--accent-blue));
+            border-radius: 10px;
+            padding: 18px;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .arcade-card:hover {
+            transform: translateY(-3px);
+            background-color: var(--panel-hover);
+            border-color: var(--card-accent, var(--accent-blue));
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .era-tag {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: #111827;
+            color: var(--card-accent, var(--accent-blue));
+            border: 1px solid var(--panel-border);
+        }
+
+        .hw-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .arcade-card h3 {
+            margin: 10px 0 6px 0;
+            font-size: 19px;
+            color: #ffffff;
+        }
+
+        .arcade-card p {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #2b3144;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--card-accent, var(--accent-blue));
+        }
+
+        .bonus-note {
+            margin-top: 14px;
+            background-color: #111827;
+            border-left: 4px solid var(--accent-amber);
+            border-radius: 6px;
+            padding: 11px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        .bonus-note strong {
+            color: var(--accent-amber);
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--panel-border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-dashboard">
+        <div class="dash-title">
+            <h1>Room 106 Tech Talk: Retro Arcade Hub</h1>
+            <span>Interactive Hardware &amp; Software Evolution Labs — Coin-Op Cabinets, Home Consoles &amp; Portables</span>
+        </div>
+
+        <nav class="filter-bar" aria-label="Filter Arcade Sections">
+            <button class="filter-btn active" onclick="filterSection('all', this)">All Labs</button>
+            <button class="filter-btn" onclick="filterSection('arcade', this)">Coin-Op Arcades</button>
+            <button class="filter-btn" onclick="filterSection('consoles', this)">Home Consoles</button>
+            <button class="filter-btn" onclick="filterSection('handheld-tools', this)">Handhelds &amp; Code Lab</button>
+            <button class="filter-btn" onclick="filterSection('pc-bonus', this)">Bonus: 90s PC CD-ROM</button>
+        </nav>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="workspace">
+
+        <!-- SECTION 1: COIN-OP ARCADES -->
+        <section class="section-block" data-category="arcade">
+            <div class="section-header">
+                <h2>1. Coin-Op Arcade Cabinets</h2>
+                <span>Custom arcade boards, CRT displays &amp; quarter-munching design</span>
+            </div>
+            <div class="cards-grid">
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/Arcade.html" style="--card-accent: #fbbf24;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1978–1989</span>
+                            <span class="hw-tag">Dedicated Z80 / 68000 Boards</span>
+                        </div>
+                        <h3>1980s Arcade</h3>
+                        <p>Golden Age coin-op classics built on custom arcade hardware before home consoles could match arcade graphics and sound.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch 1980s Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/Arcade1990.html" style="--card-accent: #fb7185;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1990–1999</span>
+                            <span class="hw-tag">CPS-1 / CPS-2 / Neo Geo MVS</span>
+                        </div>
+                        <h3>1990s Arcade</h3>
+                        <p>High-color sprite scaling, 6-button fighting games, beat-'em-ups, and multi-channel PCM arcade soundtracks.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch 1990s Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 2: HOME CONSOLES -->
+        <section class="section-block" data-category="consoles">
+            <div class="section-header">
+                <h2>2. Home Console Generations (2nd – 4th Gen)</h2>
+                <span>From 128 bytes of RAM to 16-bit Mode 7 &amp; Blast Processing</span>
+            </div>
+            <div class="cards-grid">
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/Atari2600Arcade.html" style="--card-accent: #f97316;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1977 • 8-Bit</span>
+                            <span class="hw-tag">MOS 6507 • 128B RAM</span>
+                        </div>
+                        <h3>Atari2600</h3>
+                        <p>Interchangeable ROM cartridges and "racing the beam" on a CRT television with zero frame buffer memory.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch Atari2600</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/NES.html" style="--card-accent: #ef4444;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1985 • 8-Bit</span>
+                            <span class="hw-tag">Ricoh 2A03 • Tile PPU</span>
+                        </div>
+                        <h3>NES</h3>
+                        <p>Hardware scrolling backgrounds, D-pad controller ergonomics, and the system that revived the home console market.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch NES Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/Genesis.html" style="--card-accent: #38bdf8;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1989 • 16-Bit</span>
+                            <span class="hw-tag">Motorola 68000 (7.67 MHz)</span>
+                        </div>
+                        <h3>Genesis</h3>
+                        <p>Sega's 16-bit powerhouse featuring high clock-speed "Blast Processing" and Yamaha FM synthesis audio.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch Genesis Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/SNES.html" style="--card-accent: #c084fc;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1991 • 16-Bit</span>
+                            <span class="hw-tag">Mode 7 • Sony SPC700</span>
+                        </div>
+                        <h3>SNES</h3>
+                        <p>32,768-color palettes, hardware Mode 7 background rotation/scaling, sample-based audio, and cartridge enhancement chips.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch SNES Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HANDHELDS & HARDWARE LABS -->
+        <section class="section-block" data-category="handheld-tools">
+            <div class="section-header">
+                <h2>3. Portable Screens &amp; Hardware Hacking Labs</h2>
+                <span>LCD vs. battery trade-offs and live ROM memory modification</span>
+            </div>
+            <div class="cards-grid">
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/Handheld.html" style="--card-accent: #9bbc0f;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1989–1998</span>
+                            <span class="hw-tag">Reflective vs. Backlit LCD</span>
+                        </div>
+                        <h3>Handheld</h3>
+                        <p>Compare the Game Boy, Sega Game Gear, Tiger Game.com, and Game Boy Color to test how screen tech impacted battery life.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch Handheld Arcade</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://ngrencz.github.io/Games/GameGenie.html" style="--card-accent: #34d399;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1990 • Hardware</span>
+                            <span class="hw-tag">ROM Bus Interceptor</span>
+                        </div>
+                        <h3>Game Genie</h3>
+                        <p>See how pass-through cheat cartridges intercept CPU memory addresses in hexadecimal to alter lives, gravity, and physics.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Launch Game Genie Lab</span>
+                        <span>&rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 4: BONUS 90s PC CD-ROM SHOWCASE -->
+        <section class="section-block" data-category="pc-bonus">
+            <div class="section-header">
+                <h2>4. Bonus: 1990s PC CD-ROM Revolution (650 MB Storage)</h2>
+                <span>How optical discs replaced 1.44 MB floppy disks with pre-rendered 3D &amp; FMV</span>
+            </div>
+            <div class="cards-grid">
+                <a class="arcade-card" href="https://archive.org/details/softwarelibrary_msdos?query=7th+guest" target="_blank" rel="noopener noreferrer" style="--card-accent: #fbbf24;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1993 • PC CD-ROM</span>
+                            <span class="hw-tag">Trilobyte • 2-CD FMV</span>
+                        </div>
+                        <h3>The 7th Guest (Archive.org)</h3>
+                        <p>One of the first major "killer apps" that convinced PC owners to buy a CD-ROM drive—blending SVGA pre-rendered 3D rooms with live-action video.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Browse Ad-Free on Archive.org</span>
+                        <span>&#8599;</span>
+                    </div>
+                </a>
+
+                <a class="arcade-card" href="https://archive.org/details/softwarelibrary?query=myst+1993" target="_blank" rel="noopener noreferrer" style="--card-accent: #38bdf8;">
+                    <div>
+                        <div class="card-top">
+                            <span class="era-tag">1993 • Mac / PC CD</span>
+                            <span class="hw-tag">Cyan • HyperCard &amp; QuickTime</span>
+                        </div>
+                        <h3>Myst (1993 Demos &amp; Docs)</h3>
+                        <p>The best-selling PC game of the 1990s—used 2,500+ pre-rendered 3D images and ambient CD audio on a single 650 MB disc.</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>View 1993 Archive Records</span>
+                        <span>&#8599;</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bonus-note">
+                <strong>Classroom Note on 90s CD-ROM Titles:</strong> Because <em>The 7th Guest</em> (1.2 GB across 2 CDs) and <em>Myst</em> are massive optical-disc games—and Cyan Worlds still actively sells <em>Myst</em> commercially—ad-free single-click browser streams of the full retail versions aren't available. The links above open <strong>Archive.org's</strong> ad-free software library results for playable demos and historical disc releases.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Room 106 Tech Talk &bull; Houghton Lake Community Schools &bull; Built for Classroom Instruction
+    </footer>
+
+    <script>
+        function filterSection(category, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            document.querySelectorAll(".section-block").forEach(section => {
+                if (category === "all" || section.dataset.category === category) {
+                    section.classList.remove("hidden");
+                } else {
+                    section.classList.add("hidden");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
